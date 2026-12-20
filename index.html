@@ -44,7 +44,7 @@ body{max-width:none!important;margin:0!important;padding:20px!important;box-shad
 #qr{width:180px;height:180px;background:#fff;padding:10px;border-radius:12px;margin-top:14px;border:1px solid var(--line)}
 #qr svg{width:100%;height:100%;display:block}
 }
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media (prefers-reduced-motion:reduce){*:not(.snow i):not(.wxsvg *),*::before,*::after{animation:none!important;transition:none!important}.snow i{animation-duration:14s!important}}
 </style>
 <style id="v5">
 body:not([data-tab=home]) header{display:none}
@@ -90,6 +90,21 @@ main{padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))!important}
 .sos svg.lucide{width:15px!important;height:15px!important}
 header .sos{top:10px;right:10px;min-width:44px;justify-content:center}
 </style>
+<style id="v6">
+body[data-tab=home] #topbar{display:flex!important;box-shadow:none;background:#5e1517}
+body[data-tab=home] #topbar b,body[data-tab=home] #topbar span{visibility:hidden}
+header{padding-top:0!important}
+header .sos{display:none!important}
+</style>
+<style id="v7">
+header{background:linear-gradient(#5e1517,#9E2A2B 55%)}
+header>svg{display:block}
+header .hd{position:relative;z-index:2;margin-top:-80px;padding-top:56px!important;background:linear-gradient(to bottom,#9E2A2B00 0,#9E2A2Bcc 45%,#9E2A2B 70%)}
+body[data-tab=home] #topbar{position:fixed;left:0;right:0;background:transparent!important;transition:background .25s}
+body[data-tab=home] #topbar.solid{background:#9E2A2B!important;box-shadow:0 2px 10px #0002!important}
+body[data-tab=home] #topbar.solid b,body[data-tab=home] #topbar.solid span{visibility:visible}
+@media (min-width:720px) and (min-height:640px){body[data-tab=home] #topbar{position:absolute;top:0}}
+</style>
 </head>
 <body>
 <aside id="side"><h1>ปักกิ่ง 14–18 ม.ค. 2570</h1><p>ตัวอย่างหน้าจอมือถือ เลื่อนและกดในกรอบได้เหมือนใช้จริง</p><div id="qr" aria-label="QR code เปิดบนมือถือ"></div><p><b>สแกนเพื่อเปิดบนมือถือ</b><br>แล้วกด “เพิ่มไปยังหน้าจอโฮม”</p><p class="tip">iPhone: เปิดใน Safari → ปุ่มแชร์ → เพิ่มไปยังหน้าจอโฮม · Android: Chrome → เมนู ⋮ → ติดตั้งแอพ · เปิดครั้งแรกตอนมีเน็ต หลังจากนั้นใช้ offline ได้</p></aside>
@@ -106,28 +121,27 @@ header svg{display:block;width:100%;height:150px}
 .cd b{display:block;font-size:28px;line-height:1;color:var(--gold)}
 .cd span{font-size:14px;opacity:.9}
 </style>
+<div id="topbar"><b>ปักกิ่ง</b><span>14–18 ม.ค. 2570</span><button class="sos" data-sos aria-label="ข้อมูลฉุกเฉิน"><i data-lucide="siren"></i>SOS</button></div>
 <header>
 <div class="snow" aria-hidden="true"><i style="left:4%;animation-delay:-1.2s;animation-duration:7.0s;width:4px;height:4px"></i><i style="left:12%;animation-delay:-4.1s;animation-duration:9.0s;width:3px;height:3px"></i><i style="left:20%;animation-delay:-2.4s;animation-duration:6.5s;width:5px;height:5px"></i><i style="left:28%;animation-delay:-6.3s;animation-duration:8.0s;width:3px;height:3px"></i><i style="left:36%;animation-delay:-0.6s;animation-duration:7.5s;width:4px;height:4px"></i><i style="left:44%;animation-delay:-3.3s;animation-duration:10.0s;width:3px;height:3px"></i><i style="left:52%;animation-delay:-5.1s;animation-duration:6.0s;width:5px;height:5px"></i><i style="left:60%;animation-delay:-1.8s;animation-duration:8.5s;width:3px;height:3px"></i><i style="left:68%;animation-delay:-4.6s;animation-duration:7.0s;width:4px;height:4px"></i><i style="left:76%;animation-delay:-2.9s;animation-duration:9.5s;width:3px;height:3px"></i><i style="left:84%;animation-delay:-0.3s;animation-duration:6.8s;width:5px;height:5px"></i><i style="left:92%;animation-delay:-5.7s;animation-duration:8.2s;width:3px;height:3px"></i><i style="left:8%;animation-delay:-7.2s;animation-duration:11.0s;width:2px;height:2px"></i><i style="left:48%;animation-delay:-8.1s;animation-duration:10.5s;width:2px;height:2px"></i><i style="left:88%;animation-delay:-3.9s;animation-duration:9.0s;width:2px;height:2px"></i></div>
 <button class="sos" id="sosBtn" aria-label="ข้อมูลฉุกเฉิน"><i data-lucide="siren"></i>SOS</button>
-<svg viewBox="0 0 1000 250" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
-<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7d1f20"/><stop offset="1" stop-color="#9E2A2B"/></linearGradient></defs>
-<rect width="1000" height="250" fill="url(#sky)"/>
-<circle cx="820" cy="70" r="34" fill="#C59B27" opacity=".9"/>
-<path d="M0 205 Q120 150 240 190 T520 175 T800 185 T1000 170 V250 H0Z" fill="#86221f" opacity=".7"/>
-<g transform="translate(250 0)">
-<rect x="70" y="175" width="360" height="75" fill="#6a1a1b"/>
-<rect x="70" y="175" width="360" height="8" fill="#fff" opacity=".85"/>
-<path d="M110 250 V215 Q125 196 140 215 V250Z M235 250 V205 Q250 186 265 205 V250Z M360 250 V215 Q375 196 390 215 V250Z" fill="#2a0806"/>
-<rect x="105" y="120" width="290" height="55" fill="#b33a33"/>
-<g fill="#801f1f"><rect x="120" y="120" width="10" height="55"/><rect x="170" y="120" width="10" height="55"/><rect x="220" y="120" width="10" height="55"/><rect x="270" y="120" width="10" height="55"/><rect x="320" y="120" width="10" height="55"/><rect x="370" y="120" width="10" height="55"/></g>
-<path d="M40 128 Q90 118 120 98 H380 Q410 118 460 128 Q455 118 448 112 Q410 104 395 86 H105 Q90 104 52 112 Q45 118 40 128Z" fill="#C59B27"/>
-<path d="M58 112 Q92 104 106 88 H394 Q408 104 442 112 Q420 104 404 96 H96 Q80 104 58 112Z" fill="#fff"/>
-<rect x="140" y="70" width="220" height="20" fill="#b33a33"/>
-<path d="M95 78 Q135 70 155 52 H345 Q365 70 405 78 Q395 66 380 62 Q360 56 352 40 H148 Q140 56 120 62 Q105 66 95 78Z" fill="#C59B27"/>
-<path d="M112 66 Q140 58 150 44 H350 Q360 58 388 66 Q370 56 356 50 H144 Q130 56 112 66Z" fill="#fff"/>
-<rect x="225" y="140" width="50" height="26" fill="#C59B27"/>
-</g>
-<g fill="#fff" opacity=".75"><circle cx="60" cy="40" r="2.5"/><circle cx="150" cy="90" r="2"/><circle cx="210" cy="30" r="3"/><circle cx="700" cy="40" r="2"/><circle cx="930" cy="120" r="2.5"/><circle cx="640" cy="110" r="2"/><circle cx="880" cy="200" r="2"/><circle cx="90" cy="160" r="2"/></g>
+<svg viewBox="0 0 1000 400" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5e1517"/><stop offset=".55" stop-color="#9E2A2B"/><stop offset="1" stop-color="#d2754e"/></linearGradient>
+<radialGradient id="glow" cx=".72" cy=".42" r=".45"><stop offset="0" stop-color="#f3c56a" stop-opacity=".55"/><stop offset="1" stop-color="#f3c56a" stop-opacity="0"/></radialGradient></defs>
+<rect width="1000" height="400" fill="url(#sky)"/>
+<rect width="1000" height="400" fill="url(#glow)"/>
+<circle cx="720" cy="150" r="40" fill="#f2c45f"/>
+<path d="M0 230 L70 190 L130 214 L210 150 L280 196 L350 170 L430 214 L520 160 L600 204 L680 176 L760 120 L840 182 L910 150 L1000 196 V400 H0Z" fill="#b8574a" opacity=".55"/>
+<path d="M190 162 L210 150 L232 164 L218 162 L210 158Z M740 132 L760 120 L782 134 L768 131 L760 127Z M896 158 L910 150 L926 160 L912 158Z" fill="#fff" opacity=".7"/>
+<path d="M0 318 C110 290 190 250 290 262 C390 274 450 318 560 286 C660 256 700 186 810 198 C900 208 950 250 1000 236 V400 H0Z" fill="#7a2321"/>
+<path d="M0 318 C110 290 190 250 290 262 C390 274 450 318 560 286 C660 256 700 186 810 198 C900 208 950 250 1000 236" fill="none" stroke="#4a1212" stroke-width="22" stroke-linejoin="round"/>
+<path d="M0 318 C110 290 190 250 290 262 C390 274 450 318 560 286 C660 256 700 186 810 198 C900 208 950 250 1000 236" fill="none" stroke="#d8b47e" stroke-width="15" stroke-linejoin="round"/>
+<path d="M0 318 C110 290 190 250 290 262 C390 274 450 318 560 286 C660 256 700 186 810 198 C900 208 950 250 1000 236" fill="none" stroke="#c39b62" stroke-width="3" transform="translate(0 4)"/>
+<path d="M0 318 C110 290 190 250 290 262 C390 274 450 318 560 286 C660 256 700 186 810 198 C900 208 950 250 1000 236" fill="none" stroke="#d8b47e" stroke-width="7" stroke-dasharray="7 6" transform="translate(0 -10)"/>
+<g transform="translate(162.6 271.6)"><rect x="-16.3" y="-34.7" width="32.5" height="34.7" fill="#d8b47e"/><rect x="-16.3" y="-34.7" width="32.5" height="34.7" fill="#6b1b1b" opacity=".18"/><rect x="-19.3" y="-40.2" width="5.5" height="6.7" fill="#d8b47e"/><rect x="-8.3" y="-40.2" width="5.5" height="6.7" fill="#d8b47e"/><rect x="2.8" y="-40.2" width="5.5" height="6.7" fill="#d8b47e"/><rect x="13.8" y="-40.2" width="5.5" height="6.7" fill="#d8b47e"/><rect x="-19.3" y="-35.7" width="38.5" height="3" fill="#c39b62"/><path d="M-4.8 -6.0V-13.4Q0 -19.1 4.8 -13.4V-6.0Z M-11.5 -24.9h4.8v5.7h-4.8Z M6.7 -24.9h4.8v5.7h-4.8Z" fill="#4a1212"/></g><g transform="translate(332.6 269.2)"><rect x="-16.2" y="-34.6" width="32.4" height="34.6" fill="#d8b47e"/><rect x="-16.2" y="-34.6" width="32.4" height="34.6" fill="#6b1b1b" opacity=".18"/><rect x="-19.2" y="-40.0" width="5.5" height="6.7" fill="#d8b47e"/><rect x="-8.2" y="-40.0" width="5.5" height="6.7" fill="#d8b47e"/><rect x="2.7" y="-40.0" width="5.5" height="6.7" fill="#d8b47e"/><rect x="13.7" y="-40.0" width="5.5" height="6.7" fill="#d8b47e"/><rect x="-19.2" y="-35.6" width="38.4" height="3" fill="#c39b62"/><path d="M-4.8 -6.0V-13.3Q0 -19.0 4.8 -13.3V-6.0Z M-11.4 -24.8h4.8v5.7h-4.8Z M6.7 -24.8h4.8v5.7h-4.8Z" fill="#4a1212"/></g><g transform="translate(534.5 292.3)"><rect x="-16.9" y="-35.9" width="33.9" height="35.9" fill="#d8b47e"/><rect x="-16.9" y="-35.9" width="33.9" height="35.9" fill="#6b1b1b" opacity=".18"/><rect x="-19.9" y="-41.9" width="5.7" height="7.0" fill="#d8b47e"/><rect x="-8.5" y="-41.9" width="5.7" height="7.0" fill="#d8b47e"/><rect x="2.8" y="-41.9" width="5.7" height="7.0" fill="#d8b47e"/><rect x="14.2" y="-41.9" width="5.7" height="7.0" fill="#d8b47e"/><rect x="-19.9" y="-36.9" width="39.9" height="3" fill="#c39b62"/><path d="M-5.0 -6.0V-14.0Q0 -19.9 5.0 -14.0V-6.0Z M-12.0 -25.9h5.0v6.0h-5.0Z M7.0 -25.9h5.0v6.0h-5.0Z" fill="#4a1212"/></g><g transform="translate(707.8 213.1)"><rect x="-14.4" y="-31.3" width="28.7" height="31.3" fill="#d8b47e"/><rect x="-14.4" y="-31.3" width="28.7" height="31.3" fill="#6b1b1b" opacity=".18"/><rect x="-17.4" y="-35.5" width="5.0" height="6.1" fill="#d8b47e"/><rect x="-7.4" y="-35.5" width="5.0" height="6.1" fill="#d8b47e"/><rect x="2.5" y="-35.5" width="5.0" height="6.1" fill="#d8b47e"/><rect x="12.4" y="-35.5" width="5.0" height="6.1" fill="#d8b47e"/><rect x="-17.4" y="-32.3" width="34.7" height="3" fill="#c39b62"/><path d="M-4.2 -6.0V-11.8Q0 -16.9 4.2 -11.8V-6.0Z M-10.1 -22.0h4.2v5.1h-4.2Z M5.9 -22.0h4.2v5.1h-4.2Z" fill="#4a1212"/></g><g transform="translate(928.9 228.9)"><rect x="-14.9" y="-32.2" width="29.7" height="32.2" fill="#d8b47e"/><rect x="-14.9" y="-32.2" width="29.7" height="32.2" fill="#6b1b1b" opacity=".18"/><rect x="-17.9" y="-36.7" width="5.1" height="6.2" fill="#d8b47e"/><rect x="-7.7" y="-36.7" width="5.1" height="6.2" fill="#d8b47e"/><rect x="2.6" y="-36.7" width="5.1" height="6.2" fill="#d8b47e"/><rect x="12.8" y="-36.7" width="5.1" height="6.2" fill="#d8b47e"/><rect x="-17.9" y="-33.2" width="35.7" height="3" fill="#c39b62"/><path d="M-4.4 -6.0V-12.2Q0 -17.5 4.4 -12.2V-6.0Z M-10.5 -22.7h4.4v5.2h-4.4Z M6.1 -22.7h4.4v5.2h-4.4Z" fill="#4a1212"/></g>
+<path d="M0 360 Q90 318 190 338 T400 330 Q520 316 620 346 T850 320 Q930 312 1000 330 V400 H0Z" fill="#7d2324"/>
+
+<path d="M60 352 l10 -22 l10 22z M84 356 l8 -16 l8 16z M880 340 l10 -24 l10 24z M906 346 l8 -16 l8 16z M470 340 l9 -20 l9 20z" fill="#5a1718"/>
 </svg>
 <div class="wrap hd">
 <h1>ปักกิ่ง</h1>
@@ -135,7 +149,6 @@ header svg{display:block;width:100%;height:150px}
 <div class="cdn"><span class="lb" id="cdL">นับถอยหลังถึงวันบิน</span><div class="cdv" id="cdV"></div></div>
 </div>
 </header>
-<div id="topbar"><b>ปักกิ่ง</b><span>14–18 ม.ค. 2570</span><button class="sos" data-sos aria-label="ข้อมูลฉุกเฉิน"><i data-lucide="siren"></i>SOS</button></div>
 
 <style>
 nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:520px;z-index:15;background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px);box-shadow:0 -4px 16px #0000000f}
@@ -496,7 +509,7 @@ form.exp input,form.exp select{padding:10px;border:1px solid var(--line);border-
 </div></div>
 
 <style id="tidy">
-header>svg{height:96px!important}
+header>svg{height:clamp(250px,66vw,330px)!important}
 .hd{padding:12px 16px 16px!important}
 .hd h1{font-size:26px!important}
 .hd p{font-size:13px;line-height:1.5;margin-top:4px}
@@ -586,7 +599,7 @@ h3.grp{font-size:17px!important;margin:22px 0 10px!important}
 header{position:relative}
 .snow{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:1}
 .snow i{position:absolute;top:-8px;border-radius:50%;background:#fff;opacity:.8;animation:fall linear infinite}
-@keyframes fall{to{transform:translate(18px,260px)}}
+@keyframes fall{to{transform:translate(18px,440px)}}
 .hd h1{font-size:28px!important}
 .dates{display:flex;align-items:center;gap:6px;font-size:13px!important;opacity:.9;margin-top:2px!important}
 .dates svg.lucide{width:14px;height:14px}
@@ -1068,9 +1081,11 @@ const APPS=[
 ['MetroMan','地铁通','train-front','แผนที่รถไฟใต้ดินปักกิ่ง ใช้แบบออฟไลน์ได้',0,ASQ('MetroMan Beijing'),'MetroMan']];
 const SCH={'Alipay':'alipay://','WeChat':'weixin://','Amap':'iosamap://','Dianping':'dianping://','Meituan':'imeituan://','Xiaohongshu (rednote)':'xhsdiscover://','Google Translate':'googletranslate://'};
 $('apps').innerHTML=APPS.map(a=>`<div class="app"><span class="ai"><i data-lucide="${a[2]}"></i></span><h4>${a[0]}<small class="zh">${a[1]}</small><span class="lv ${a[4]?'':'opt'}">${a[4]?'ต้องมี':'แนะนำ'}</span></h4><p>${a[3]}</p><div class="row">${SCH[a[0]]?`<a class="ibtn sm op" href="${a[5]}" data-open="${SCH[a[0]]}" target="_blank" rel="noopener" aria-label="เปิดแอพ" title="เปิดแอพ"><i data-lucide="external-link"></i></a><a class="ibtn sm" href="${a[5]}" target="_blank" rel="noopener" aria-label="App Store" title="App Store"><i data-lucide="apple"></i></a>`:`<a class="ibtn sm" href="${a[5]}" target="_blank" rel="noopener" aria-label="App Store" title="App Store"><i data-lucide="apple"></i></a>`}</div></div>`).join('');
-$('apps').addEventListener('click',e=>{const b=e.target.closest('[data-open]');if(!b)return;e.preventDefault();const st=b.href;let left=false;const off=()=>{if(document.hidden)left=true};document.addEventListener('visibilitychange',off);window.addEventListener('blur',off,{once:true});
-try{window.location.href=b.dataset.open}catch(_){}
-setTimeout(()=>{document.removeEventListener('visibilitychange',off);if(!left&&!document.hidden){const w=window.open(st,'_blank','noopener');if(!w)location.href=st}},1400)});
+$('apps').addEventListener('click',e=>{const b=e.target.closest('[data-open]');if(!b)return;e.preventDefault();
+if(window.top!==window){toast('ในหน้า claude.ai เปิดแอพตรงไม่ได้ จะพาไป App Store แทน ถ้าติดตั้งแล้วกด “เปิด” ได้เลย');setTimeout(()=>{const w=window.open(b.href,'_blank','noopener');if(!w)location.href=b.href},900);return}
+let left=false;const off=()=>{left=true};document.addEventListener('visibilitychange',off,{once:true});window.addEventListener('pagehide',off,{once:true});window.addEventListener('blur',off,{once:true});
+location.href=b.dataset.open;
+setTimeout(()=>{if(!left&&!document.hidden)toast('ถ้าแอพไม่เปิด แปลว่ายังไม่ได้ติดตั้ง กดไอคอน App Store ข้างๆ')},2500)});
 const ck=S.get('chk2',{});const ALL=CHK.flatMap(g=>g.items);
 function rChk(){ALL.forEach(c=>{if(c.s||c.g)SH['chk-'+c.id]={t:c.t,steps:c.s,g:c.g}});
 $('chk').innerHTML=CHK.map(G=>`<li class="cg"><h3>${G.g}</h3></li>`+G.items.map(c=>`<li class="${ck[c.id]?'done':''}"><label><input type="checkbox" data-i="${c.id}" ${ck[c.id]?'checked':''}><span>${c.t}${c.n?`<small>${c.n}</small>`:''}</span></label>${c.s||c.g?`<button class="subbtn how" data-sheet="chk-${c.id}"><i data-lucide="${c.g?'images':'list-ordered'}"></i>${c.g?'วิธีจองทีละขั้น พร้อมภาพ':'วิธีทำ '+c.s.length+' ขั้นตอน'}<i data-lucide="chevron-right"></i></button>`:''}</li>`).join('')).join('');
@@ -1138,6 +1153,9 @@ else if(n<ret){const cn=new Date(n.toLocaleString('en-US',{timeZone:'Asia/Shangh
 const it=D&&D.items.find(x=>x[0]>=hm)||null;box.innerHTML=it?`<div class="nxc"><span class="lb">${D.l} ม.ค. · ${it[0]}</span><h3>${it[1]}</h3>${it[2]?`<span class="zh">${it[2]}</span><div class="acts">${acts(it[2],it[1])}</div>`:''}<button class="btn alt mini" data-go="plan"><i data-lucide="map"></i>ดูแผนทั้งวัน</button></div>`:`<div class="nxc"><span class="lb">วันนี้</span><h3>จบแผนของวันนี้แล้ว พักผ่อนให้เต็มที่</h3></div>`}
 else box.innerHTML=`<div class="nxc"><h3>จบทริปแล้ว ยินดีต้อนรับกลับบ้าน</h3></div>`;ic()}
 rNx();setInterval(rNx,60000);$('chk').addEventListener('change',rNx);
+
+/* v7 home topbar: transparent over art, solid after scroll */
+(()=>{const tb=$('topbar'),sc=$('scr');const f=()=>{const y=Math.max(window.scrollY||0,sc?sc.scrollTop:0);tb.classList.toggle('solid',y>140)};window.addEventListener('scroll',f,{passive:true});sc&&sc.addEventListener('scroll',f,{passive:true});f()})();
 showTab(SEC[tab]?tab:'home');
 }
 </script>

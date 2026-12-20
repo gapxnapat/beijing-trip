@@ -1,4 +1,4 @@
-const V='bj27-v6';
+const V='bj27-v10';
 const PRE=["./", "index.html", "manifest.webmanifest", "vendor/leaflet.css", "vendor/leaflet.js", "vendor/lucide.min.js", "vendor/qrcode.js", "vendor/images/layers-2x.png", "vendor/images/layers.png", "vendor/images/marker-icon-2x.png", "vendor/images/marker-icon.png", "vendor/images/marker-shadow.png", "icons/icon-180.png", "icons/icon-192.png", "icons/icon-512.png", "icons/maskable-512.png", "img/f1.jpg", "img/f2.jpg", "img/f3.jpg", "img/f4.jpg", "img/f5.jpg", "img/f6.jpg", "img/f7.jpg", "img/f8.jpg", "img/f9.jpg", "img/m1.jpg", "img/m10.jpg", "img/m2.jpg", "img/m3.jpg", "img/m4.jpg", "img/m5.jpg", "img/m6.jpg", "img/m7.jpg", "img/m8.jpg", "img/m9.jpg", "img/u1.jpg", "img/u2.jpg", "img/u3.jpg", "img/u4.jpg", "img/u5.jpg", "img/u6.jpg"];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(PRE)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==V&&k!=='bj27-fonts'&&k!=='bj27-tiles'&&k!=='bj27-photos').map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
