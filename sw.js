@@ -1,0 +1,11 @@
+const V='bj27-v6';
+const PRE=["./", "index.html", "manifest.webmanifest", "vendor/leaflet.css", "vendor/leaflet.js", "vendor/lucide.min.js", "vendor/qrcode.js", "vendor/images/layers-2x.png", "vendor/images/layers.png", "vendor/images/marker-icon-2x.png", "vendor/images/marker-icon.png", "vendor/images/marker-shadow.png", "icons/icon-180.png", "icons/icon-192.png", "icons/icon-512.png", "icons/maskable-512.png", "img/f1.jpg", "img/f2.jpg", "img/f3.jpg", "img/f4.jpg", "img/f5.jpg", "img/f6.jpg", "img/f7.jpg", "img/f8.jpg", "img/f9.jpg", "img/m1.jpg", "img/m10.jpg", "img/m2.jpg", "img/m3.jpg", "img/m4.jpg", "img/m5.jpg", "img/m6.jpg", "img/m7.jpg", "img/m8.jpg", "img/m9.jpg", "img/u1.jpg", "img/u2.jpg", "img/u3.jpg", "img/u4.jpg", "img/u5.jpg", "img/u6.jpg"];
+self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(PRE)).then(()=>self.skipWaiting()))});
+self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==V&&k!=='bj27-fonts'&&k!=='bj27-tiles'&&k!=='bj27-photos').map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
+self.addEventListener('fetch',e=>{const u=new URL(e.request.url);if(e.request.method!=='GET')return;
+ if(u.hostname.includes('open-meteo'))return; // live weather: network only, app keeps last copy
+ if(u.hostname.endsWith('wikipedia.org')||u.hostname.endsWith('wikimedia.org')){e.respondWith(caches.open('bj27-photos').then(c=>c.match(e.request).then(r=>r||fetch(e.request).then(n=>{if(n.ok||n.type==='opaque')c.put(e.request,n.clone());return n}))));return}
+ if(u.hostname.includes('autonavi.com')){e.respondWith(caches.open('bj27-tiles').then(c=>c.match(e.request).then(r=>r||fetch(e.request).then(n=>{if(n.ok||n.type==='opaque')c.put(e.request,n.clone());return n}).catch(()=>r))));return}
+ if(u.hostname.includes('fonts.googleapis.com')||u.hostname.includes('fonts.gstatic.com')){e.respondWith(caches.open('bj27-fonts').then(c=>c.match(e.request).then(r=>{const f=fetch(e.request).then(n=>{c.put(e.request,n.clone());return n}).catch(()=>r);return r||f})));return}
+ if(u.origin===location.origin){e.respondWith(caches.match(e.request,{ignoreSearch:true}).then(r=>{const f=fetch(e.request).then(n=>{if(n.ok)caches.open(V).then(c=>c.put(e.request,n.clone()));return n}).catch(()=>r||caches.match('index.html'));return r||f}))}
+});

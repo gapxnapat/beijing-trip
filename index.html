@@ -1,0 +1,1151 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#9E2A2B">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="vendor/leaflet.css">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="icon" href="icons/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="ปักกิ่ง">
+<title>ปักกิ่ง 14–18 ม.ค. 2570</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;600;700&family=Noto+Serif+SC:wght@600;900&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#FAF6F0,#17110f);--page:light-dark(#ece3d6,#0b0807);--ink:light-dark(#1F1F1F,#f3ece6);--soft:light-dark(#6a6159,#b5aaa1);--red:light-dark(#9E2A2B,#d0544f);--deep:light-dark(#7d1f20,#4a1416);--gold:#C59B27;--line:light-dark(#e6dccd,#33282400);--card:light-dark(#fffdf9,#211816);--ok:light-dark(#2f7a52,#5cc48e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+html{background:var(--page)}
+body{max-width:520px;margin:0 auto!important;min-height:100vh;padding-bottom:calc(76px + env(safe-area-inset-bottom,0px));box-shadow:0 0 40px #0000001a}
+.wrap{max-width:none!important}
+svg.lucide{width:20px;height:20px;stroke-width:1.9;flex:none}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Sans Thai",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.15;margin:0}
+.zh{font-family:"Noto Serif SC","PingFang SC","Microsoft YaHei",serif}
+button,input,select{font:inherit;font-size:16px}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.wrap{max-width:1000px;margin:0 auto;padding:0 max(16px,4vw)}
+#side{display:none}
+@media (min-width:720px) and (min-height:640px){
+html,body{height:100%}
+body{max-width:none!important;margin:0!important;padding:20px!important;box-shadow:none!important;display:flex;gap:36px;justify-content:center;align-items:center;background:var(--page)!important;min-height:100%}
+#frame{width:390px;height:min(844px,calc(100vh - 40px));flex:none;border-radius:46px;border:10px solid #1F1F1F;overflow:hidden;transform:translateZ(0);background:var(--bg);box-shadow:0 24px 60px #0000003d}
+#scr{height:100%;overflow-y:auto;padding-bottom:84px;scrollbar-width:thin}
+#side{display:block;max-width:280px;color:var(--ink)}
+#side h1{font-size:30px;color:var(--red);margin-bottom:8px}
+#side p{margin:8px 0;font-size:15px}
+#side .tip{color:var(--soft);font-size:14px}
+#qr{width:180px;height:180px;background:#fff;padding:10px;border-radius:12px;margin-top:14px;border:1px solid var(--line)}
+#qr svg{width:100%;height:100%;display:block}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<style id="v5">
+body:not([data-tab=home]) header{display:none}
+#topbar{position:sticky;top:0;z-index:14;display:flex;align-items:center;gap:8px;background:var(--red);color:#fff;padding:8px 12px 8px 16px;padding-top:calc(8px + env(safe-area-inset-top,0px));box-shadow:0 2px 10px #0002}
+#topbar b{font-size:18px}#topbar span{font-size:13px;opacity:.85;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#topbar .sos{position:static!important;margin-inline-start:auto;min-height:36px!important;padding:6px 12px!important;box-shadow:none!important;flex:none}
+body[data-tab=home] #topbar{display:none}
+nav button{font-size:12px!important;padding:8px 0 6px!important;min-width:0}
+nav button svg.lucide{width:21px!important;height:21px!important}
+main{padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))!important}
+.seg{display:flex;gap:4px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:4px;margin:10px 0 16px}
+.seg button{flex:1;min-width:0;border:0;background:none;border-radius:9px;padding:8px 4px;font-weight:600;font-size:14px;color:var(--soft);min-height:42px;display:flex;align-items:center;justify-content:center;gap:5px}
+.seg button svg.lucide{width:16px;height:16px;flex:none}
+.seg button[aria-selected=true]{background:var(--red);color:#fff}
+.pane[hidden]{display:none!important}
+.pane>h2:first-child{margin-top:0}
+.qk{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.qk button{display:grid;grid-template-columns:28px minmax(0,1fr);gap:0 8px;align-items:center;text-align:start;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;color:var(--ink);min-height:64px}
+.qk button svg.lucide{grid-row:span 2;width:24px;height:24px;color:var(--red)}
+.qk b{font-size:15px;line-height:1.3}.qk small{font-size:12px;color:var(--soft);line-height:1.3}
+#nx .nxc{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--red);border-radius:12px;padding:12px 14px}
+#nx .nxc .lb{font-size:13px;color:var(--soft)}
+#nx .nxc h3{font-size:17px;margin:2px 0}
+#nx .nxc .zh{font-size:14px;color:var(--soft)}
+#nx .nxc .acts{margin-top:8px}
+#nx .nxc .btn{margin-top:10px}
+.zr{display:block!important}
+.zr .zh{display:block}
+.zr .acts{margin-top:8px}
+.app h4{display:flex;flex-wrap:wrap;align-items:center;gap:2px 6px}
+.app h4 small,.app .lv{margin-inline-start:0!important}
+#home .hero{margin-top:0}
+.apps .app .row{display:flex!important;justify-content:flex-end;gap:6px!important;margin-top:2px}
+.apps .app .ibtn.op{background:var(--red);border-color:var(--red);color:#fff}
+.hd .cdn{display:inline-flex;flex-wrap:wrap;align-items:center;gap:4px 8px;margin-top:8px;background:#ffffff22;border-radius:99px;padding:4px 12px}
+.hd .cdn .lb{color:#ffffffd9;font-size:12px}
+.hd .cdv{display:flex;flex-wrap:wrap;gap:2px 8px;margin:0}
+.hd .cdv div{background:none;padding:0;display:flex;align-items:baseline;gap:2px}
+.hd .cdv b{display:inline;font-size:15px;line-height:1.2}
+.hd .cdv span{font-size:11px;opacity:.9}
+.hd .cdv .w{padding:0}
+.sos,#topbar .sos{min-height:30px!important;padding:4px 10px!important;font-size:13px!important;gap:4px!important}
+.sos svg.lucide{width:15px!important;height:15px!important}
+header .sos{top:10px;right:10px;min-width:44px;justify-content:center}
+</style>
+</head>
+<body>
+<aside id="side"><h1>ปักกิ่ง 14–18 ม.ค. 2570</h1><p>ตัวอย่างหน้าจอมือถือ เลื่อนและกดในกรอบได้เหมือนใช้จริง</p><div id="qr" aria-label="QR code เปิดบนมือถือ"></div><p><b>สแกนเพื่อเปิดบนมือถือ</b><br>แล้วกด “เพิ่มไปยังหน้าจอโฮม”</p><p class="tip">iPhone: เปิดใน Safari → ปุ่มแชร์ → เพิ่มไปยังหน้าจอโฮม · Android: Chrome → เมนู ⋮ → ติดตั้งแอพ · เปิดครั้งแรกตอนมีเน็ต หลังจากนั้นใช้ offline ได้</p></aside>
+<div id="frame"><div id="scr">
+
+<style>
+header{background:var(--red);color:#fff;position:relative;overflow:hidden}
+header svg{display:block;width:100%;height:150px}
+.sos{position:absolute;top:12px;right:12px;z-index:2;display:flex;align-items:center;gap:6px;background:#fff;color:var(--red);border:0;border-radius:99px;padding:8px 14px;font-weight:700;min-height:44px;box-shadow:0 2px 8px #0003}
+.hd{padding:18px 0 22px}
+.hd h1{font-size:34px;font-weight:700}
+.hd p{margin:6px 0 0;opacity:.92}
+.cd{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:14px}
+.cd b{display:block;font-size:28px;line-height:1;color:var(--gold)}
+.cd span{font-size:14px;opacity:.9}
+</style>
+<header>
+<div class="snow" aria-hidden="true"><i style="left:4%;animation-delay:-1.2s;animation-duration:7.0s;width:4px;height:4px"></i><i style="left:12%;animation-delay:-4.1s;animation-duration:9.0s;width:3px;height:3px"></i><i style="left:20%;animation-delay:-2.4s;animation-duration:6.5s;width:5px;height:5px"></i><i style="left:28%;animation-delay:-6.3s;animation-duration:8.0s;width:3px;height:3px"></i><i style="left:36%;animation-delay:-0.6s;animation-duration:7.5s;width:4px;height:4px"></i><i style="left:44%;animation-delay:-3.3s;animation-duration:10.0s;width:3px;height:3px"></i><i style="left:52%;animation-delay:-5.1s;animation-duration:6.0s;width:5px;height:5px"></i><i style="left:60%;animation-delay:-1.8s;animation-duration:8.5s;width:3px;height:3px"></i><i style="left:68%;animation-delay:-4.6s;animation-duration:7.0s;width:4px;height:4px"></i><i style="left:76%;animation-delay:-2.9s;animation-duration:9.5s;width:3px;height:3px"></i><i style="left:84%;animation-delay:-0.3s;animation-duration:6.8s;width:5px;height:5px"></i><i style="left:92%;animation-delay:-5.7s;animation-duration:8.2s;width:3px;height:3px"></i><i style="left:8%;animation-delay:-7.2s;animation-duration:11.0s;width:2px;height:2px"></i><i style="left:48%;animation-delay:-8.1s;animation-duration:10.5s;width:2px;height:2px"></i><i style="left:88%;animation-delay:-3.9s;animation-duration:9.0s;width:2px;height:2px"></i></div>
+<button class="sos" id="sosBtn" aria-label="ข้อมูลฉุกเฉิน"><i data-lucide="siren"></i>SOS</button>
+<svg viewBox="0 0 1000 250" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7d1f20"/><stop offset="1" stop-color="#9E2A2B"/></linearGradient></defs>
+<rect width="1000" height="250" fill="url(#sky)"/>
+<circle cx="820" cy="70" r="34" fill="#C59B27" opacity=".9"/>
+<path d="M0 205 Q120 150 240 190 T520 175 T800 185 T1000 170 V250 H0Z" fill="#86221f" opacity=".7"/>
+<g transform="translate(250 0)">
+<rect x="70" y="175" width="360" height="75" fill="#6a1a1b"/>
+<rect x="70" y="175" width="360" height="8" fill="#fff" opacity=".85"/>
+<path d="M110 250 V215 Q125 196 140 215 V250Z M235 250 V205 Q250 186 265 205 V250Z M360 250 V215 Q375 196 390 215 V250Z" fill="#2a0806"/>
+<rect x="105" y="120" width="290" height="55" fill="#b33a33"/>
+<g fill="#801f1f"><rect x="120" y="120" width="10" height="55"/><rect x="170" y="120" width="10" height="55"/><rect x="220" y="120" width="10" height="55"/><rect x="270" y="120" width="10" height="55"/><rect x="320" y="120" width="10" height="55"/><rect x="370" y="120" width="10" height="55"/></g>
+<path d="M40 128 Q90 118 120 98 H380 Q410 118 460 128 Q455 118 448 112 Q410 104 395 86 H105 Q90 104 52 112 Q45 118 40 128Z" fill="#C59B27"/>
+<path d="M58 112 Q92 104 106 88 H394 Q408 104 442 112 Q420 104 404 96 H96 Q80 104 58 112Z" fill="#fff"/>
+<rect x="140" y="70" width="220" height="20" fill="#b33a33"/>
+<path d="M95 78 Q135 70 155 52 H345 Q365 70 405 78 Q395 66 380 62 Q360 56 352 40 H148 Q140 56 120 62 Q105 66 95 78Z" fill="#C59B27"/>
+<path d="M112 66 Q140 58 150 44 H350 Q360 58 388 66 Q370 56 356 50 H144 Q130 56 112 66Z" fill="#fff"/>
+<rect x="225" y="140" width="50" height="26" fill="#C59B27"/>
+</g>
+<g fill="#fff" opacity=".75"><circle cx="60" cy="40" r="2.5"/><circle cx="150" cy="90" r="2"/><circle cx="210" cy="30" r="3"/><circle cx="700" cy="40" r="2"/><circle cx="930" cy="120" r="2.5"/><circle cx="640" cy="110" r="2"/><circle cx="880" cy="200" r="2"/><circle cx="90" cy="160" r="2"/></g>
+</svg>
+<div class="wrap hd">
+<h1>ปักกิ่ง</h1>
+<p class="dates"><i data-lucide="plane"></i>14–18 ม.ค. 2570 · TG674 / TG615</p>
+<div class="cdn"><span class="lb" id="cdL">นับถอยหลังถึงวันบิน</span><div class="cdv" id="cdV"></div></div>
+</div>
+</header>
+<div id="topbar"><b>ปักกิ่ง</b><span>14–18 ม.ค. 2570</span><button class="sos" data-sos aria-label="ข้อมูลฉุกเฉิน"><i data-lucide="siren"></i>SOS</button></div>
+
+<style>
+nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:520px;z-index:15;background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px);box-shadow:0 -4px 16px #0000000f}
+nav .wrap{display:flex;padding:0 4px!important}
+nav button{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;background:none;border:0;color:var(--soft);padding:8px 2px 6px;min-height:60px;font-size:13px;font-weight:600;border-top:3px solid transparent}
+nav button[aria-selected=true]{color:var(--red);border-top-color:var(--red)}
+nav button svg.lucide{width:22px;height:22px}
+.tr{display:flex;gap:6px;align-items:flex-start;color:var(--ink);font-size:14px!important;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:6px 8px;margin-top:6px!important}
+.tr svg.lucide{width:16px;height:16px;color:var(--gold);margin-top:3px}
+.btn{display:inline-flex;align-items:center;gap:6px;text-decoration:none}
+.btn svg.lucide{width:16px;height:16px}
+.cpb{background:none;border:1px solid var(--line);border-radius:6px;color:var(--soft);min-width:32px;min-height:28px;vertical-align:middle;display:inline-flex;align-items:center;justify-content:center}
+.cpb svg.lucide{width:15px;height:15px}
+#toast{position:fixed;left:50%;bottom:92px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:8px 16px;border-radius:99px;font-size:15px;z-index:30;opacity:0;transition:opacity .2s;pointer-events:none}
+#toast.on{opacity:1}
+#mapfb{position:fixed;left:12px;right:12px;bottom:88px;z-index:30;background:var(--ink);color:var(--bg);border-radius:12px;padding:10px 12px;font-size:14px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}#mapfb[hidden]{display:none}#mapfb a{color:var(--gold);font-weight:700}#mapfb button{margin-inline-start:auto;background:none;border:0;color:var(--bg);font-size:22px;min-width:36px;min-height:36px}
+.sosg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.sosg a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;background:var(--red);color:#fff;border-radius:14px;padding:14px 6px;text-decoration:none;min-height:96px}
+.sosg b{font-size:30px;line-height:1}
+.sosg span{font-size:13px;text-align:center}
+.info{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:10px 0}
+.info h3{font-size:17px;display:flex;gap:8px;align-items:center}
+.info p{margin:4px 0 0;font-size:15px}
+.info .zh{color:var(--red)}
+main{padding:22px 0 60px}
+section[hidden]{display:none}
+h2{font-size:clamp(24px,4vw,32px);margin-bottom:6px}
+.sub{color:var(--soft);margin:0 0 18px}
+.note{background:var(--card);border-left:4px solid var(--gold);padding:10px 14px;border-radius:6px;margin:12px 0}
+.warn{border-left-color:var(--red)}
+.btn{background:var(--red);color:#fff;border:0;border-radius:8px;padding:10px 14px;min-height:44px;font-weight:600}
+.btn.alt{background:transparent;color:var(--red);border:2px solid var(--red)}
+.mini{font-size:14px;padding:6px 10px;min-height:36px}
+a{color:var(--red)}
+</style>
+<nav aria-label="เมนูหลัก"><div class="wrap" role="tablist" id="tabs"></div></nav>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<main class="wrap">
+
+<style>
+.days{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;margin-bottom:14px}
+.days button{flex:none;border:2px solid var(--line);background:var(--bg);color:var(--ink);border-radius:10px;padding:8px 14px;text-align:start;min-height:56px}
+.days button b{display:block}
+.days button small{color:var(--soft)}
+.days button[aria-pressed=true]{border-color:var(--red);background:var(--red);color:#fff}
+.days button[aria-pressed=true] small{color:#fff;opacity:.85}
+.tl{list-style:none;margin:0;padding:0}
+.tl li{display:grid;grid-template-columns:62px 34px minmax(0,1fr);gap:0 8px;padding:12px 0;border-bottom:1px solid var(--line)}
+.tl time{font-weight:700;color:var(--red);padding-top:4px}
+.tl input{width:26px;height:26px;margin-top:4px;accent-color:var(--ok)}
+.tl li.done h3{text-decoration:line-through;opacity:.55}
+.tl h3{font-size:18px}
+.tl .zh{color:var(--soft);font-size:15px}
+.tl p{margin:4px 0 0;font-size:15px}
+.tl .row{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.tl details{margin-top:8px}
+.tl summary{cursor:pointer;color:var(--red);font-weight:600;font-size:15px;min-height:40px;padding-top:8px}
+.subl{list-style:none;margin:6px 0 0;padding:0 0 0 12px;border-left:3px solid var(--gold)}
+.subl li{display:grid;grid-template-columns:50px minmax(0,1fr);gap:8px;padding:6px 0}
+.subl time{font-size:14px;font-weight:600;color:var(--soft)}
+.subl b{font-weight:600}
+.subl p{margin:2px 0 0;font-size:14px;color:var(--soft)}
+.zhb{background:none;border:1px dashed var(--line);border-radius:6px;padding:0 6px;color:var(--red);font-size:14px;cursor:pointer}
+#mty h3.grp{margin-top:16px}
+</style>
+<section id="home" role="tabpanel">
+<div class="hero">
+<div class="clk"><div><span class="lb">เวลาไทย · กรุงเทพ</span><b id="tTH">--:--</b><small id="dTH"></small></div><div><span class="lb">เวลาจีน · ปักกิ่ง</span><b id="tCN">--:--</b><small id="dCN"></small></div></div>
+<div class="wx" id="wxNow">
+<div class="wxi" aria-hidden="true"><svg viewBox="0 0 64 64" class="wxsvg"><circle class="sun" cx="22" cy="22" r="11"/><g class="ray"><path d="M22 4v5M22 35v5M4 22h5M35 22h5M9 9l3.5 3.5M31.5 31.5L35 35M9 35l3.5-3.5M31.5 12.5L35 9"/></g><path class="cld" d="M20 50h28a9 9 0 0 0 0-18 13 13 0 0 0-25-2 8 8 0 0 0-3 20z"/><g class="flk"><circle cx="26" cy="56" r="1.8"/><circle cx="36" cy="59" r="1.8"/><circle cx="46" cy="56" r="1.8"/></g></svg></div>
+<div class="wxt"><span class="lb" id="wxL">กำลังโหลดสภาพอากาศปักกิ่ง…</span>
+<div class="tmp"><b id="wxT">2°</b><span id="wxS">/ −9°C (ค่าเฉลี่ยเดือนมกราคม)</span></div>
+<p id="wxD">ส่วนใหญ่ฟ้าโปร่ง แห้ง ลมหนาว · หิมะตกราว 2 วันต่อเดือน · กำแพงเมืองจีนอาจต่ำถึง −12°C</p>
+<p class="sm" id="wxX"><i data-lucide="sunrise"></i>07:34 <i data-lucide="sunset"></i>17:15</p>
+</div></div>
+<div class="wxd" id="wxDays"></div>
+<p class="sm wxn" id="wxU">ข้อมูลพยากรณ์จาก Open-Meteo อัปเดตทุกครั้งที่เปิดแอพตอนมีเน็ต</p>
+</div>
+
+<h3 class="grp">ถัดไป</h3>
+<div id="nx"></div>
+<h3 class="grp">ทางลัด</h3>
+<div class="qk">
+<button data-go="plan"><i data-lucide="map"></i><b>แผนวันนี้</b><small>ตารางและเส้นทาง</small></button>
+<button data-big="建国·璞隐酒店(北京天安门王府井店)" data-big2="北京市东城区金鱼胡同19号" data-th="พาไปโรงแรมที่พัก"><i data-lucide="hotel"></i><b>กลับโรงแรม</b><small>ยื่นที่อยู่ให้คนขับ</small></button>
+<button data-go="show" data-pane="pPhr"><i data-lucide="message-circle"></i><b>ประโยคสนทนา</b><small>พร้อมเสียงภาษาจีน</small></button>
+<button data-go="show" data-pane="pAddr"><i data-lucide="map-pin"></i><b>การ์ดที่อยู่</b><small>สนามบิน สถานที่เที่ยว</small></button>
+<button data-go="money"><i data-lucide="banknote"></i><b>แปลงเงิน</b><small>หยวน ↔ บาท</small></button>
+<button data-go="prep" data-pane="pChk"><i data-lucide="list-checks"></i><b>เช็กลิสต์</b><small>สิ่งที่ต้องเตรียม</small></button>
+</div>
+</section>
+
+<section id="plan" role="tabpanel" hidden>
+<h2>แผนเที่ยวรายวัน</h2>
+<p class="sub">เวลาทั้งหมดเป็นเวลาปักกิ่ง (เร็วกว่าไทย 1 ชม.) ติ๊กเมื่อไปแล้ว ระบบจำไว้ในเครื่องนี้</p>
+<div class="days" id="days"></div>
+<div id="dayNote"></div>
+<div class="rmap" id="rmap" hidden><div class="rh"><b>เส้นทางวันนี้</b><button class="infob" id="rmReal" style="margin:0"><i data-lucide="map"></i>แผนที่จริง</button></div><ol class="rline" id="rline"></ol></div>
+<ol class="tl" id="tl"></ol>
+<div id="mtyHome" hidden><div id="mty" hidden>
+<h3 class="grp">วิธีไปมู่เถียนยู่ด้วยรถบัส 80 หยวน</h3>
+<p class="sub">สรุปจากคลิป TikTok ของ @wannai.when ที่ไปช่วงหน้าหนาว ภาพแคปจากคลิป เลื่อนดูทีละขั้นได้</p>
+<div class="gal" id="gal-mty" tabindex="0"></div>
+<div class="gnav"><button class="btn alt mini" data-gp="mty">‹ ก่อนหน้า</button><button class="btn alt mini" data-gn="mty">ถัดไป ›</button></div>
+<div class="cost">
+<div><b>¥80</b><span>รถบัสไป-กลับ (≈400 บาท)</span></div>
+<div><b>¥180</b><span>แพ็กเกจที่คลิปซื้อ: ตั๋วเข้า + shuttle + chairlift ขึ้น + toboggan ลง (≈913 บาท)</span></div>
+<div><b>¥260</b><span>รวมทั้งวัน (≈1,320 บาท)</span></div>
+</div>
+<h3 class="grp">แพ็กเกจที่พนักงานบนรถเสนอ (จากเอกสารบนรถ)</h3>
+<div class="pk" id="pk"></div>
+<div class="note warn">เอกสารบนรถบอกว่าถ้าจองตั๋วเองมาก่อน จะต้องลงรถที่ลานจอด P1 แล้วต่อ shuttle ไปประตูตรวจตั๋ว (รอคิว 40–60 นาที ระยะ 3.5 กม.) และอาจหาจุดขึ้นรถขากลับไม่เจอ ส่วนตั๋วที่ซื้อบนรถจะลงที่ P4 ใต้ประตูตรวจตั๋ว สแกนเข้าได้เลย · ถ้าจะนั่งรถบัสนี้ <b>ไม่ต้องซื้อตั๋วกำแพงล่วงหน้า</b> เตรียมเงินสดหรือ Alipay ไว้จ่ายบนรถ ราคาแต่ละแพ็กเกจต่างกัน ถ้าไม่แน่ใจให้ถามพนักงานก่อนจ่าย</div>
+<p class="sub">ข้อมูลจากคลิปช่วงหน้าหนาว ราคาและเวลารถอาจเปลี่ยน · ภาพจากไฟล์วิดีโอที่ส่งมา</p>
+</div>
+<div id="usj" hidden>
+<h3 class="grp">ทางลัดไปโซน Harry Potter</h3>
+<p class="sub">สรุปจากคลิป TikTok ของ @spysailap (คุณสายลับ) ภาพแคปจากคลิป</p>
+<div class="gal" id="gal-usj" tabindex="0"></div>
+<div class="gnav"><button class="btn alt mini" data-gp="usj">‹ ก่อนหน้า</button><button class="btn alt mini" data-gn="usj">ถัดไป ›</button></div>
+<ol class="steps">
+<li>พอเข้าประตู คนส่วนใหญ่จะวิ่งไปโซน Harry Potter (ฮอกวอตส์) ก่อน</li>
+<li>เลี้ยวขวาไปทางโซนมินเนี่ยน (Minion Land / Super Silly Fun Land) <b>ไม่ต้องเดินอ้อมตามทางหลัก</b></li>
+<li>มองหาซุ้มประตูสีชมพูตรงป้าย Super Silly Fun Land แล้วเดินลอดเข้าไป เป็นทางลัดทะลุไปอีกฝั่ง</li>
+<li>เดินต่อไปถึงโซน Harry Potter ได้เร็วกว่า ประหยัดแรงไว้ยืนต่อคิว</li>
+</ol>
+<div class="note">คนในคลิปบอกว่าถ้าเดินตามทางหลักจากประตูไปถึงฮอกวอตส์จะรู้สึกไกลมาก (เขาประมาณ 2–3 กม.) คิวเครื่องเล่นวนหลายรอบ เก็บแรงไว้ · เปิดแผนที่ในแอพ Universal Beijing Resort ดูเส้นทางประกอบ</div>
+<div class="note">ผังสวนสนุก: มี 7 โซนอยู่รอบทะเลสาบกลาง คือ Hollywood (ทางเข้า), Minion Land, Jurassic World, Harry Potter, Transformers, Kung Fu Panda และ WaterWorld · แผนที่ล่าสุดดูในแอพ Universal Beijing Resort (ในแท็บเช็กลิสต์) แนะนำให้แคปหน้าจอแผนที่เก็บไว้ดูตอนออฟไลน์</div>
+<p class="sub"><a href="https://vt.tiktok.com/ZSGVR2j6M/" target="_blank" rel="noopener">ดูคลิปต้นฉบับ</a></p>
+</div>
+<div id="fc" hidden>
+<h3 class="grp">วิธีจองตั๋วพระราชวังต้องห้ามด้วยตัวเอง</h3>
+<p class="sub">สรุปจากคลิป TikTok ของ @tripaddict (ช่อง ชอบมากอยากเที่ยว) ภาพแคปจากคลิป เลื่อนดูทีละขั้นได้</p>
+<div class="cost">
+<div><b>ศ. 8 ม.ค. 19:00</b><span>เวลาไทย เปิดจองตั๋ววันที่ 15 (ล่วงหน้า 7 วัน = 20:00 เวลาจีน) เข้าเว็บรอก่อน 10–15 นาที</span></div>
+<div><b>¥40</b><span>ตั๋วเข้าช่วง พ.ย.–มี.ค. (เม.ย.–ต.ค. ¥60) · ห้องนาฬิกา / ห้องสมบัติ เพิ่มห้องละ ¥10</span></div>
+<div><b>1 พาสปอร์ต = 1 ใบ/วัน</b><span>ชื่อและเลขพาสปอร์ตต้องตรงเล่ม จองแล้วแก้ไม่ได้</span></div>
+</div>
+<div class="gal" id="gal-fc" tabindex="0"></div>
+<div class="gnav"><button class="btn alt mini" data-gp="fc">‹ ก่อนหน้า</button><button class="btn alt mini" data-gn="fc">ถัดไป ›</button></div>
+<ol class="steps">
+<li>เข้าเว็บ <a href="https://bookingticket.dpm.org.cn" target="_blank" rel="noopener">bookingticket.dpm.org.cn</a> กด Register / Sign in ล่วงหน้าก่อนวันจอง เตรียมชื่อ-นามสกุลตามพาสปอร์ต</li>
+<li>ใส่อีเมล กด Get a verification code แล้วกรอกรหัสจากอีเมล (ไม่มีปุ่ม Sign up ใช้ Sign in ได้เลย)</li>
+<li>ตั๋วเปิดล่วงหน้า 7 วัน เวลา 20:00 จีน = 19:00 ไทย ต้องรีบ</li>
+<li>เลือกวันที่ไป ช่องสีเทาคือ Sold out</li>
+<li>อ่านราคาแล้วกด I got it</li>
+<li>กรอกชื่อและเลขพาสปอร์ตให้ตรงเล่ม (กรอกไว้ก่อนจะเร็วขึ้น)</li>
+<li>เลือกตั๋วเข้า (ต้องเลือกเสมอ) และห้องนาฬิกา / ห้องสมบัติถ้าอยากเข้า</li>
+<li>ยืนยันและจ่ายเงิน วันจริงสแกนพาสปอร์ตเข้าทางประตูอู่เหมิน (Meridian Gate) ได้เลย</li>
+</ol>
+<div class="note">ยกเลิกได้ถึงเที่ยงคืนก่อนวันไป · ปิดวันจันทร์ · มี audio guide ภาษาไทยให้เช่าที่วัง ฟังสนุกทุกตำหนัก</div>
+<p class="sub">ในคลิปมีข้อมูลพิพิธภัณฑ์แห่งชาติจีนด้วย ผมใส่ไว้ในแท็บที่เที่ยว · <a href="https://vt.tiktok.com/ZSGVJCS3V/" target="_blank" rel="noopener">ดูคลิปต้นฉบับ</a></p>
+</div></div>
+</section>
+
+<style>
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
+.cardz{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;text-align:start;color:var(--ink);display:flex;flex-direction:column;gap:2px}
+.cardz .zh{font-size:24px;font-weight:900;line-height:1.3}
+.cardz .py{color:var(--soft);font-size:14px}
+.cardz .th{font-weight:600}
+h3.grp{font-size:20px;margin:26px 0 10px}
+.gal{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}
+.gal figure{flex:0 0 min(240px,70vw);margin:0;scroll-snap-align:start;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.gal img{display:block;width:100%;aspect-ratio:9/16;object-fit:cover}
+.gal figcaption{padding:8px 10px;font-size:14px}
+.gal figcaption b{color:var(--red);margin-inline-end:4px}
+.gnav{display:flex;gap:8px;margin:8px 0 4px}
+.cost{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin-top:14px;background:var(--red);color:#fff;border-radius:14px;padding:16px}
+.cost b{display:block;font-size:30px;line-height:1.1;color:var(--gold)}
+.cost span{font-size:14px}
+.steps{margin:12px 0;padding-left:22px}.steps li{padding:4px 0}
+.gal img.tall{aspect-ratio:auto}
+.pk{display:grid;gap:6px}
+.pk div{display:grid;grid-template-columns:minmax(0,1fr) 120px;gap:8px;padding:10px 12px;background:var(--card);border-radius:8px;font-size:15px}
+.pk div.hl{outline:2px solid var(--gold)}
+.pk b{text-align:end;color:var(--red)}
+#big{position:fixed;inset:0;z-index:20;background:#fff;color:#111;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:24px;text-align:center;gap:16px}
+#big[hidden]{display:none}
+#big .zh{font-size:clamp(36px,10vw,80px);font-weight:900;line-height:1.25;color:#a8231b}
+#big .zh2{font-size:clamp(22px,5vw,36px);font-weight:600}
+#big p{margin:0;color:#555;font-size:20px}
+#big .rd{font-size:clamp(20px,5vw,28px);color:#9E2A2B;font-weight:600}
+.cardz .rd{font-size:14px;color:var(--red)}
+</style>
+<section id="show" role="tabpanel" hidden>
+<div class="seg" role="tablist" aria-label="หมวดการสื่อสาร"><button data-p="pPhr"><i data-lucide="message-circle"></i>ประโยค</button><button data-p="pAddr"><i data-lucide="map-pin"></i>ที่อยู่</button><button data-p="pTr"><i data-lucide="languages"></i>แปลภาษา</button></div>
+<div class="pane" id="pPhr">
+<h2>ประโยคสนทนา</h2>
+<p class="sub">แตะการ์ดเพื่อขยายเต็มจอ · ปุ่มลำโพงเล่นเสียงภาษาจีน · หมวด “คำที่จะได้ยินบ่อย” ไว้ฟังคำตอบจากคนจีน</p>
+<input id="pq" type="search" class="pq" placeholder="ค้นหา เช่น ห้องน้ำ, เผ็ด, Alipay" aria-label="ค้นหาประโยค">
+<div class="chips" id="pchips"></div>
+<div class="cards" id="phr"></div>
+</div>
+<div class="pane" id="pAddr" hidden>
+<h2>การ์ดที่อยู่</h2>
+<p class="sub">แตะการ์ดเพื่อขยายเต็มจอ ยื่นให้คนขับหรือพนักงานอ่าน</p>
+<div class="cards" id="addr"></div>
+</div>
+<div class="pane" id="pTr" hidden>
+<p class="sub">ใช้ตอนต้องคุยยาว หรือฟังคำตอบจากคนจีน ดาวน์โหลดภาษาไทยและจีนไว้ก่อนบิน จะใช้ได้แม้ไม่มีเน็ต</p>
+<div class="apps">
+<div class="app"><span class="ai"><i data-lucide="languages"></i></span><h4>Apple Translate<span class="lv">iPhone</span></h4><p>เปิดแท็บ “บทสนทนา” เลือกไทย ↔ จีนกลาง กดไมค์แล้วยื่นให้อีกฝ่ายพูด แอพแปลและอ่านออกเสียงให้ ถ้าดาวน์โหลดภาษาไว้แล้วใช้ได้แม้ไม่มีเน็ต</p><div class="row"><a class="ibtn sm" href="https://apps.apple.com/app/id1514844618" target="_blank" rel="noopener" aria-label="App Store" title="App Store"><i data-lucide="apple"></i></a></div></div>
+<div class="app"><span class="ai"><i data-lucide="camera"></i></span><h4>Google Translate<span class="lv opt">iPhone / Android</span></h4><p>มีโหมดสนทนา และแปลจากกล้อง ส่องเมนูอาหารหรือป้ายได้ ในจีนต้องใช้เน็ตจาก eSIM หรือโรมมิ่งไทย หรือดาวน์โหลดภาษาจีนไว้ใช้ออฟไลน์</p><div class="row"><a class="ibtn sm" href="https://apps.apple.com/app/id414706506" target="_blank" rel="noopener" aria-label="App Store" title="App Store"><i data-lucide="apple"></i></a></div></div>
+<div class="app"><span class="ai"><i data-lucide="message-square-text"></i></span><h4>แปลใน WeChat</h4><p>ถ้าคนจีนพิมพ์ตอบมาใน WeChat กดค้างที่ข้อความแล้วเลือก “แปล” ได้ทันที</p></div>
+</div>
+<div class="note">เคล็ดลับ: พูดประโยคสั้นๆ ทีละเรื่อง ถ้าเป็นเรื่องทั่วไปใช้การ์ดในหน้า “ประโยค” จะเร็วกว่า</div>
+</div>
+<div class="note warn">เบอร์ฉุกเฉินและสถานทูตอยู่ที่ปุ่ม <b>SOS</b> มุมขวาบน</div>
+</section>
+<section id="sos" role="tabpanel" hidden>
+<h2>ฉุกเฉิน &amp; ข้อมูลด่วน</h2>
+<p class="sub">กดเบอร์เพื่อโทร (ถ้าเครื่องไม่รองรับ ให้กดเบอร์ตามตัวเลขที่เห็น)</p>
+<div class="sosg">
+<a href="tel:110"><b>110</b><span>ตำรวจ<br>报警</span></a>
+<a href="tel:120"><b>120</b><span>รถพยาบาล<br>急救</span></a>
+<a href="tel:119"><b>119</b><span>ดับเพลิง<br>火警</span></a>
+</div>
+<div class="info"><h3><i data-lucide="landmark"></i>สถานเอกอัครราชทูตไทย ณ กรุงปักกิ่ง</h3>
+<p>โทร <a href="tel:+861085318700">+86-10-8531-8700</a> · ฝ่ายกงสุล (010) 8531-8769, 8531-8767</p>
+<p class="zh">泰国驻华大使馆 · 北京市朝阳区光华路21号</p>
+<div class="row" style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px"><button class="btn mini" data-big="泰国驻华大使馆" data-big2="北京市朝阳区光华路21号" data-th="สถานทูตไทย"><i data-lucide="maximize-2"></i>ยื่นให้ดู</button><button class="btn alt mini" data-cp="泰国驻华大使馆 北京市朝阳区光华路21号"><i data-lucide="copy"></i>คัดลอกชื่อจีน</button></div></div>
+<div class="info"><h3><i data-lucide="hotel"></i>โรงแรมที่พัก</h3>
+<p class="zh">建国·璞隐酒店(北京天安门王府井店)</p><p>北京市东城区金鱼胡同19号 · โทร <a href="tel:+861051671666">+86-10-5167-1666</a></p></div>
+<div class="info"><h3><i data-lucide="hospital"></i>โรงพยาบาลนานาชาติ (มีภาษาอังกฤษ)</h3>
+<p>Beijing United Family Hospital <span class="zh">北京和睦家医院</span></p><p>2 Jiang Tai Lu, Chaoyang · ฉุกเฉิน +86-10-5927-7120 · ข้อมูลจากเอกสารสถานทูตต่างประเทศ ควรเช็กเบอร์อีกครั้ง</p></div>
+<div class="info"><h3><i data-lucide="info"></i>ข้อควรรู้</h3>
+<p>พกพาสปอร์ตตัวจริงตลอดเวลา สถานที่ท่องเที่ยวและจุดตรวจใช้สแกนเข้า</p>
+<p>เก็บเลขกรมธรรม์ประกันเดินทางและเบอร์ติดต่อประกันไว้ในมือถือ</p>
+<p>ถ้าหลงทาง ใช้การ์ด “หลงทาง ช่วยด้วย” หรือ “โรงแรม” ในแท็บการ์ดจีน</p></div>
+</section>
+<div id="big" hidden role="dialog" aria-modal="true" aria-label="การ์ดขยาย"><div class="zh" id="bz"></div><div class="zh2" id="bz2"></div><div id="br" class="rd"></div><p id="bt"></p><button class="btn" id="bclose">ปิด</button></div>
+
+<style>
+.list{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px}
+.item{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:4px}
+.item h3{font-size:18px}
+.item .zh{font-size:17px;color:var(--red);font-weight:600}
+.item p{margin:0;font-size:15px}
+.tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:4px}
+.tags span{font-size:13px;background:var(--bg);border:1px solid var(--line);border-radius:99px;padding:2px 9px}
+.item .row{display:flex;gap:6px;flex-wrap:wrap;margin-top:auto;padding-top:8px}
+</style>
+<section id="explore" role="tabpanel" hidden>
+<div class="seg" role="tablist" aria-label="หมวด"><button data-p="pFood"><i data-lucide="utensils"></i>ร้านอาหาร</button><button data-p="pSee"><i data-lucide="landmark"></i>ที่เที่ยว</button></div>
+<div class="pane" id="pFood">
+<h2>ร้านอาหารแนะนำ</h2>
+<p class="sub">7 ร้านแรกมาจากโพสต์ “ขอ 1 ร้านอาหารที่ท่านประทับใจที่สุด” ในกลุ่ม เที่ยวเองปักกิ่ง Beijing คัดเฉพาะร้านที่อยู่ในเส้นทาง · ที่เหลือเน้นของขึ้นชื่อปักกิ่งและร้านใกล้โรงแรม ร้านดังมักต้องรอคิว เวลาเปิดอาจเปลี่ยน เช็กใน Amap หรือ Dianping ก่อนไป</p>
+<div class="list" id="foodList"></div>
+</div>
+<div class="pane" id="pSee" hidden>
+<h2>สถานที่เที่ยวเพิ่มเติม</h2>
+<p class="sub">เลือกสลับใส่แผนได้ตามแรง ⚑ = ปิดวันจันทร์ (18 ม.ค.)</p>
+<div class="list" id="seeList"></div>
+</div>
+</section>
+
+<style>
+.conv{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;background:var(--red);color:#fff;border-radius:14px;padding:16px}
+.conv label{display:flex;flex-direction:column;gap:4px;font-weight:600}
+.conv input{width:100%;font-size:28px;font-weight:700;padding:8px 10px;border-radius:8px;border:0;background:#fff;color:#1d1512}
+.conv .r{grid-column:1/-1;display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:15px}
+.conv .r input{width:90px;font-size:16px;padding:6px 8px}
+.quick{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 0}
+.quick button{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;padding:6px 10px;min-height:40px}
+form.exp{display:grid;grid-template-columns:110px minmax(0,1fr) 130px auto;gap:8px;margin:14px 0}
+form.exp input,form.exp select{padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);min-height:44px;width:100%}
+@media(max-width:600px){form.exp{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.tot{display:flex;gap:10px 28px;flex-wrap:wrap;margin:6px 0 12px}
+.tot b{display:block;font-size:26px;color:var(--red);line-height:1.1}
+.tot span{font-size:14px;color:var(--soft)}
+.bars div{display:grid;grid-template-columns:110px minmax(0,1fr) 80px;gap:8px;align-items:center;font-size:14px;margin:4px 0}
+.bars i{display:block;height:12px;background:var(--gold);border-radius:6px}
+.exl{list-style:none;padding:0;margin:14px 0 0}
+.exl li{display:flex;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.exl li span{flex:1}
+.exl small{color:var(--soft)}
+.x{background:none;border:0;color:var(--soft);font-size:22px;min-width:44px;min-height:44px}
+</style>
+<section id="money" role="tabpanel" hidden>
+<h2>แปลงเงินและบันทึกค่าใช้จ่าย</h2>
+<p class="sub">อัตราเริ่มต้น 1 หยวน ≈ 4.70 บาท (ราวกลางเดือน ธ.ค. 2569) แก้ได้ตามเรทที่แลกจริง</p>
+<div class="conv">
+<label for="cny">หยวน (¥)<input id="cny" type="number" inputmode="decimal" value="100"></label>
+<label for="thb">บาท (฿)<input id="thb" type="number" inputmode="decimal"></label>
+<div class="r"><label for="rate" style="flex-direction:row;align-items:center;gap:8px">1 หยวน =<input id="rate" type="number" step="0.01" inputmode="decimal" value="4.70"> บาท</label></div>
+</div>
+<div class="quick" id="quick"></div>
+
+<h3 class="grp">ค่าใช้จ่ายระหว่างทริป</h3>
+<form class="exp" id="expf">
+<input id="ea" type="number" inputmode="decimal" placeholder="¥ จำนวน" aria-label="จำนวนเงินหยวน" required>
+<input id="en" type="text" placeholder="รายการ เช่น เป็ดปักกิ่ง" aria-label="รายการ">
+<select id="ec" aria-label="หมวด"><option>อาหาร</option><option>เดินทาง</option><option>ตั๋ว/ทัวร์</option><option>ช้อปปิ้ง</option><option>อื่นๆ</option></select>
+<button class="btn" type="submit">เพิ่ม</button>
+</form>
+<div class="tot" id="tot"></div>
+<div class="bars" id="bars"></div>
+<ul class="exl" id="exl"></ul>
+</section>
+
+<style>
+.fl{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.ticket{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;border-top:6px solid var(--red)}
+.ticket .rt{display:flex;justify-content:space-between;align-items:end;gap:8px;margin:6px 0}
+.ticket .rt b{font-size:30px;line-height:1}
+.ticket .rt small{display:block;color:var(--soft);font-size:14px}
+.ticket p{margin:4px 0 0;font-size:15px}
+.chk{list-style:none;padding:0;margin:0}
+.chk li{border-bottom:1px solid var(--line)}
+.chk label{display:flex;gap:12px;padding:10px 0;align-items:flex-start;cursor:pointer}
+.chk input{width:24px;height:24px;flex:none;margin-top:2px;accent-color:var(--ok)}
+.chk li.done>label span{opacity:.55;text-decoration:line-through}
+.chk li.cg{border:0}.chk li.cg h3{font-size:19px;margin:22px 0 4px;color:var(--red)}
+.how{margin:0 0 12px 36px}
+.how summary{cursor:pointer;color:var(--red);font-weight:600;font-size:15px;min-height:40px;padding-top:6px}
+.how ol{margin:6px 0;padding-left:20px;font-size:15px}.how ol li{padding:3px 0;border:0}
+.chk small{display:block;color:var(--soft);font-size:14px;text-decoration:none}
+.apps{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
+.app{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;display:grid;grid-template-columns:44px minmax(0,1fr);gap:4px 10px}
+.app .ai{grid-row:span 2;width:44px;height:44px;border-radius:12px;background:var(--red);color:#fff;display:flex;align-items:center;justify-content:center}
+.app .ai svg.lucide{width:22px;height:22px}
+.app h4{margin:0;font-size:16px;line-height:1.3}.app h4 small{color:var(--soft);font-weight:400;margin-inline-start:4px}
+.app p{margin:0;font-size:14px;color:var(--soft)}
+.app .lv{display:inline-block;font-size:12px;border-radius:99px;padding:1px 8px;margin-inline-start:6px;background:var(--gold);color:#1F1F1F;vertical-align:middle}
+.app .lv.opt{background:var(--line);color:var(--ink)}
+.app .row{grid-column:1/-1;display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.prog{height:10px;background:var(--line);border-radius:6px;overflow:hidden;margin:8px 0 4px}
+.prog i{display:block;height:100%;background:var(--ok)}
+</style>
+<section id="prep" role="tabpanel" hidden>
+<div class="seg" role="tablist" aria-label="หมวดเตรียมตัว"><button data-p="pChk"><i data-lucide="list-checks"></i>เช็กลิสต์</button><button data-p="pApps"><i data-lucide="smartphone"></i>แอพ</button><button data-p="pFl"><i data-lucide="ticket"></i>ตั๋ว/โรงแรม</button></div>
+<div class="pane" id="pChk">
+<h2>เช็กลิสต์ก่อนเดินทาง</h2>
+<p class="sub">เรียงตามวันที่ต้องทำ กด “วิธีทำ” เพื่อดูขั้นตอนการจองและตั้งค่า</p>
+<div class="prog"><i id="pbar"></i></div><p class="sub" id="ptxt"></p>
+<ul class="chk" id="chk"></ul>
+</div>
+<div class="pane" id="pApps" hidden>
+<h2>แอพที่ต้องลง</h2>
+<p class="sub">กดปุ่มเพื่อไปหน้าดาวน์โหลดใน App Store · ลงและสมัครให้เสร็จก่อนบิน</p>
+<div class="apps" id="apps"></div>
+</div>
+<div class="pane" id="pFl" hidden>
+<h2>เที่ยวบินและโรงแรม</h2>
+<div class="fl">
+<div class="ticket"><b>ขาไป · TG 674</b><div class="rt"><div><b>BKK</b><small>พฤ. 14 ม.ค. 23:40</small></div><div style="text-align:end"><b>PEK</b><small>ศ. 15 ม.ค. 05:20</small></div></div><p>ลงสนามบินนานาชาติปักกิ่งเมืองหลวง (Capital) อาคาร T3 · ชั้นประหยัด Saver</p></div>
+<div class="ticket"><b>ขากลับ · TG 615</b><div class="rt"><div><b>PEK</b><small>จ. 18 ม.ค. 17:05</small></div><div style="text-align:end"><b>BKK</b><small>จ. 18 ม.ค. 21:20</small></div></div><p>ออกจาก Capital T3 (ไม่ใช่สนามบินต้าซิง PKX) ควรถึงก่อน 14:30</p></div>
+<div class="ticket"><b>โรงแรม · 15–18 ม.ค. (3 คืน)</b><p class="zh" style="font-size:18px;color:var(--red);font-weight:600">建国·璞隐酒店(北京天安门王府井店)</p><p>19 Jinyu Hutong, Dongcheng · เช็คอิน 14:00 เช็คเอาท์ 12:00 · โทร +86-10-5167-1666 · รถไฟใต้ดินสถานี Jinyu Hutong (สาย 8) ราว 240 ม.</p></div>
+</div>
+</div>
+</section>
+</main>
+<div id="ph" hidden role="dialog" aria-modal="true" aria-label="รูปสถานที่"><div class="phc"><button id="phX" class="mapx" aria-label="ปิด"><i data-lucide="x"></i></button><div class="phi"><img id="phI" alt=""><div id="phL" class="phl">กำลังโหลดรูป…</div></div><div class="pht"><b id="phT"></b><p id="phE"></p><p class="sm" id="phC"></p></div></div></div>
+<div id="mapv" hidden><div id="lmap"></div><button id="mapX" class="mapx" aria-label="ปิดแผนที่"><i data-lucide="x"></i></button><div class="mapn" id="mapN"></div></div>
+<div id="sheet" hidden><div class="shc" role="dialog" aria-modal="true" aria-labelledby="shT"><div class="shh"><span class="grab"></span><h3 id="shT"></h3><button id="shX" aria-label="ปิด"><i data-lucide="x"></i></button></div><div id="shB"></div></div></div>
+<div id="lb" hidden role="dialog" aria-modal="true" aria-label="ดูภาพขนาดใหญ่"><button id="lbX" aria-label="ปิด"><i data-lucide="x"></i></button><img id="lbI" alt=""><p id="lbC"></p><div class="lbn"><button id="lbP" aria-label="ภาพก่อนหน้า"><i data-lucide="chevron-left"></i></button><button id="lbN" aria-label="ภาพถัดไป"><i data-lucide="chevron-right"></i></button></div></div>
+</div></div>
+
+<style id="tidy">
+header>svg{height:96px!important}
+.hd{padding:12px 16px 16px!important}
+.hd h1{font-size:26px!important}
+.hd p{font-size:13px;line-height:1.5;margin-top:4px}
+.cd{gap:6px!important;margin-top:10px!important}
+.cd>div{background:#ffffff22;border-radius:10px;padding:5px 10px;display:flex;align-items:baseline;gap:6px}
+.cd b{display:inline!important;font-size:19px!important}
+.cd span{font-size:13px!important}
+.wrap{padding-left:16px!important;padding-right:16px!important}
+nav .wrap{padding:0 4px!important}
+main{padding:16px 0 28px!important}
+h2{font-size:22px!important;margin-bottom:4px}
+.sub{font-size:14px;margin:0 0 14px!important;line-height:1.55}
+h3.grp{font-size:17px!important;margin:22px 0 10px!important}
+.note{font-size:14px;line-height:1.55}
+.days{gap:6px!important}
+.days button{padding:6px 12px!important;min-height:48px!important;font-size:15px;border-radius:12px!important}
+.days button small{font-size:12px}
+.tl li{grid-template-columns:46px minmax(0,1fr) 28px!important;gap:0 10px!important;padding:12px!important;margin-bottom:10px;border:1px solid var(--line)!important;border-radius:14px;background:var(--card)}
+.tl li>time{grid-column:1;grid-row:1;font-size:15px;padding-top:1px!important}
+.tl li>input{grid-column:3;grid-row:1;margin:0!important;width:24px!important;height:24px!important}
+.tl li>div{grid-column:2;grid-row:1}
+.tl h3{font-size:17px!important}
+.tl li>div>.zh{font-size:14px!important}
+.tl li>div>p{font-size:14px!important;color:var(--soft)}
+.tl .tr{color:var(--ink)!important}
+.tl .row,.item .row,.info .row{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px!important;margin-top:10px!important;padding-top:0!important}
+.row .btn.mini{justify-content:center;padding:6px 2px!important;font-size:13px!important;min-height:38px;gap:4px!important;white-space:nowrap;border-radius:10px}
+.row .btn.mini svg.lucide{width:15px!important;height:15px!important}
+.tl details{margin-top:8px!important;border-top:1px dashed var(--line);padding-top:2px}
+.subl li{grid-template-columns:44px minmax(0,1fr)!important}
+.cards{grid-template-columns:1fr!important;gap:8px!important}
+.cardz{position:relative;padding:12px 56px 12px 14px!important}
+.cardz .zh{font-size:21px!important}
+.cardz .py,.cardz .py.zh{font-size:14px!important;font-weight:400!important;color:var(--soft)}
+.cardz>.cact{position:absolute;top:10px;right:10px;display:flex;flex-direction:column;gap:6px}
+.cardz{padding-right:60px!important}
+.cardz .cpb{min-width:38px;min-height:38px;border-radius:10px}
+.list{grid-template-columns:1fr!important;gap:10px!important}
+.item{padding:12px 14px!important}
+.item h3{font-size:16px!important}
+.item p{font-size:14px!important;line-height:1.55}
+.fl{gap:10px!important}
+.ticket{padding:12px 14px!important}
+.ticket .rt b{font-size:26px!important}
+.apps{grid-template-columns:1fr!important;gap:8px!important}
+.app{padding:10px 12px!important}
+.app .row{display:grid!important;grid-template-columns:1fr 1fr;gap:6px!important}
+.app .row .btn.mini{justify-content:center}
+.cost{gap:8px!important;padding:14px!important}
+.cost b{font-size:22px!important}
+.conv input{font-size:24px!important}
+.chk label{padding:10px 0!important}
+.how{margin:0 0 10px 36px!important}
+
+.subbtn{display:flex;align-items:center;gap:8px;width:100%;margin-top:10px;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:9px 10px;color:var(--red);font-weight:600;font-size:14px;min-height:42px;text-align:start}
+.subbtn svg.lucide{width:17px;height:17px}.subbtn svg.lucide:last-child{margin-inline-start:auto;color:var(--soft)}
+.subbtn.how{margin:0 0 12px 36px;width:calc(100% - 36px)}
+#sheet{position:fixed;inset:0;z-index:25;background:#1f1f1f66;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;padding:16px}
+#sheet[hidden],#lb[hidden]{display:none!important}
+.shc{width:100%;max-width:480px;max-height:86%;display:flex;flex-direction:column;background:var(--bg);border-radius:20px;box-shadow:0 20px 50px #0000004d;animation:pop .2s ease-out}
+@keyframes pop{from{transform:scale(.94);opacity:0}to{transform:none;opacity:1}}
+.grab{display:none}
+.shh{padding:14px 56px 12px 16px!important}
+@keyframes up{from{transform:translateY(40px);opacity:.6}to{transform:none;opacity:1}}
+.shh{position:relative;padding:18px 56px 12px 16px;border-bottom:1px solid var(--line)}
+.shh h3{font-size:18px;color:var(--ink)}
+.grab{position:absolute;top:6px;left:50%;transform:translateX(-50%);width:40px;height:4px;border-radius:4px;background:var(--line)}
+#shX{position:absolute;top:10px;right:10px;width:40px;height:40px;border-radius:50%;border:0;background:var(--card);color:var(--ink);display:flex;align-items:center;justify-content:center}
+#shB{overflow-y:auto;padding:6px 16px 24px;overscroll-behavior:contain}
+#shB .subl{border-left:3px solid var(--gold);padding-left:12px;margin:10px 0}
+#shB .subl li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:8px;padding:8px 0;border-bottom:1px dashed var(--line)}
+#shB .subl li:last-child{border:0}
+#shB .subl b{font-weight:600}
+#shB .subl p{margin:3px 0 0;font-size:14px;color:var(--soft)}
+#shB .subl time{font-size:14px;font-weight:700;color:var(--red)}
+.shz{display:flex;gap:6px;align-items:center;margin-top:4px;flex-wrap:wrap}
+.stp{margin:12px 0;padding-left:22px}.stp li{padding:5px 0;font-size:15px}
+#shB #mty,#shB #usj,#shB #fc{margin-top:6px}
+.gal img{cursor:zoom-in}
+#lb{position:fixed;inset:0;z-index:40;background:#000000e6;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:56px 12px 20px;gap:10px}
+#lbI{max-width:100%;max-height:calc(100% - 110px);object-fit:contain;border-radius:10px}
+#lbC{color:#fff;margin:0;text-align:center;font-size:15px;max-width:480px}
+#lbX{position:absolute;top:12px;right:12px}
+#lb button{width:46px;height:46px;border-radius:50%;border:0;background:#ffffff26;color:#fff;display:flex;align-items:center;justify-content:center}
+.lbn{display:flex;gap:16px}
+
+header{position:relative}
+.snow{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:1}
+.snow i{position:absolute;top:-8px;border-radius:50%;background:#fff;opacity:.8;animation:fall linear infinite}
+@keyframes fall{to{transform:translate(18px,260px)}}
+.hd h1{font-size:28px!important}
+.dates{display:flex;align-items:center;gap:6px;font-size:13px!important;opacity:.9;margin-top:2px!important}
+.dates svg.lucide{width:14px;height:14px}
+.hero{display:grid;gap:10px;margin-bottom:22px}
+.lb{display:block;font-size:12px;color:var(--soft)}
+.clk{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.clk>div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px}
+.clk b{display:block;font-size:26px;line-height:1.15;font-variant-numeric:tabular-nums;color:var(--ink)}
+.clk small{font-size:13px;color:var(--soft)}
+.cdn{background:var(--red);color:#fff;border-radius:14px;padding:12px}
+.cdn .lb{color:#ffffffd9}
+.cdv{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:6px}
+.cdv div{background:#ffffff1f;border-radius:10px;padding:6px 4px;text-align:center}
+.cdv b{display:block;font-size:26px;line-height:1.1;color:var(--gold);font-variant-numeric:tabular-nums}
+.cdv span{font-size:12px}
+.cdv .w{grid-column:1/-1;text-align:start;padding:8px 10px}
+.wx{display:grid;grid-template-columns:72px minmax(0,1fr);gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px}
+.wxsvg{width:72px;height:72px;overflow:visible}
+.sun{fill:var(--gold)}.ray{stroke:var(--gold);stroke-width:2.5;stroke-linecap:round;fill:none;transform-origin:22px 22px;animation:spin 14s linear infinite}
+.cld{fill:#fff;stroke:var(--line);stroke-width:1.5;animation:drift 5s ease-in-out infinite alternate}
+.flk circle{fill:#8fb3d9;animation:flake 2.4s ease-in infinite}.flk circle:nth-child(2){animation-delay:.8s}.flk circle:nth-child(3){animation-delay:1.6s}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes drift{from{transform:translateX(-2px)}to{transform:translateX(3px)}}
+@keyframes flake{0%{transform:translateY(-6px);opacity:0}30%{opacity:1}100%{transform:translateY(8px);opacity:0}}
+.tmp{display:flex;align-items:baseline;gap:4px}.tmp b{font-size:34px;line-height:1.1}.tmp span{font-size:16px;color:var(--soft)}
+.wxt p{margin:2px 0 0;font-size:14px}
+.sm{font-size:13px!important;color:var(--soft)}
+.wxt .sm{display:flex;align-items:center;gap:4px;margin-top:4px}
+.wxt .sm svg.lucide{width:15px;height:15px;color:var(--gold)}
+.wxa{justify-self:start}
+.wxn{margin:0}
+
+.wxd{display:flex;gap:6px;overflow-x:auto;padding-bottom:2px;scrollbar-width:none}
+.wxd>div{flex:0 0 64px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:6px 4px;text-align:center;font-size:12px}
+.wxd>div.trip{border-color:var(--red);background:var(--bg);box-shadow:inset 0 0 0 1px var(--red)}
+.wxd b{display:block;font-size:15px}
+.wxd svg.lucide{width:22px;height:22px;color:var(--gold);margin:2px auto;display:block}
+.wxd small{color:var(--soft)}
+header{padding-top:env(safe-area-inset-top,0px)}
+.sos{top:calc(12px + env(safe-area-inset-top,0px))!important}
+
+.pq{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);font-size:16px;margin-bottom:8px}
+.chips{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;margin-bottom:6px;scrollbar-width:none}
+.chip{flex:none;display:flex;align-items:center;gap:5px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:99px;padding:6px 12px;font-size:14px;min-height:38px}
+.chip svg.lucide{width:15px;height:15px}
+.chip[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}
+.pcat{font-size:15px;color:var(--red);margin:14px 0 2px}
+
+.rmap{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:12px}
+.rh{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}.rh span{font-size:12px;color:var(--soft)}
+#rsvg{width:100%;height:auto;display:block;margin:8px 0;background:var(--bg);border-radius:10px}
+.fcity{fill:#C59B2722;stroke:#C59B27;stroke-width:1}.fct{font-size:9px;fill:#9a7a1e;text-anchor:middle}
+.leg{stroke:var(--red);stroke-width:2.5;fill:none}.leg.far{stroke-dasharray:5 4}.arh{fill:var(--red)}
+.pin{fill:var(--red);stroke:#fff;stroke-width:1.5}.pin.fp{fill:var(--gold)}
+.pn{font-size:10px;font-weight:700;fill:#fff;text-anchor:middle}
+.pl{font-size:10px;fill:var(--ink);paint-order:stroke;stroke:var(--bg);stroke-width:3px}
+.sb{stroke:var(--ink);stroke-width:2}
+.rlegs{list-style:none;margin:0;padding:0}
+.rkey{display:flex;flex-wrap:wrap;gap:4px 10px;font-size:13px}.rkey span{display:flex;align-items:center;gap:4px}.rkey b{display:inline-flex;align-items:center;justify-content:center;min-width:18px;height:18px;border-radius:9px;background:var(--red);color:#fff;font-size:11px}.rkey b.fk{background:var(--gold)}
+.rld{margin-top:8px}.rld summary{cursor:pointer;color:var(--red);font-weight:600;font-size:14px;min-height:36px;display:flex;align-items:center}
+.rlegs li{display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:8px;align-items:center;padding:7px 0;border-top:1px dashed var(--line);font-size:14px}
+.rn{font-weight:700;color:var(--red);font-size:13px}.rt small{display:block;color:var(--soft);font-size:12px}
+
+#rsvg{background:none!important;border-radius:12px;box-shadow:inset 0 0 0 1px var(--line)}
+.mbg{fill:light-dark(#f4ede1,#1d1714)}
+.mgrid{stroke:light-dark(#e9dfcf,#2a221e);stroke-width:.6}
+.ring{fill:none;stroke:light-dark(#e2d3b8,#3a2f27);stroke-width:6}
+.road{stroke:light-dark(#fffaf1,#2e2520);stroke-width:5}.road+text{fill:var(--soft)}
+.axis{stroke:#C59B27;stroke-width:1;stroke-dasharray:2 4;opacity:.6}
+.lake{fill:light-dark(#cfe1ea,#22394a)}
+.park{fill:light-dark(#d9e6c9,#24341f)}
+.moat{fill:light-dark(#cfe1ea,#22394a)}
+.fcity{fill:light-dark(#f1d9c9,#3d2420);stroke:#9E2A2B;stroke-width:1.2}
+.fct{font-size:10px;font-weight:700;fill:#9E2A2B;text-anchor:middle;font-family:"Noto Serif SC",serif}
+.sq{fill:light-dark(#ece4d6,#2a221e);stroke:light-dark(#dccfb9,#3a2f27);stroke-width:.8}
+.mlab{font-size:8.5px;fill:var(--soft)}
+.mlab2{font-size:9.5px;font-weight:600;fill:var(--ink)}
+.rcase{fill:none;stroke:light-dark(#fff,#17110f);stroke-width:7;stroke-linecap:round;opacity:.95}
+.rline{fill:none;stroke:#9E2A2B;stroke-width:3.5;stroke-linecap:round}
+.rline.rfar{stroke:#C59B27;stroke-dasharray:1 7;stroke-width:4}
+.rflow{fill:none;stroke:#ffffffb3;stroke-width:1.6;stroke-linecap:round;stroke-dasharray:3 13;animation:flow 1.6s linear infinite}
+.rflow.rfar{display:none}
+@keyframes flow{to{stroke-dashoffset:-16}}
+.rarw{fill:#fff;stroke:#9E2A2B;stroke-width:1.2}
+.pshadow{fill:#00000033}
+.pbody{fill:#9E2A2B;stroke:#fff;stroke-width:1.6;filter:url(#psh)}
+.pbody.pstart{fill:#2f7a52}.pbody.pend{fill:#1F1F1F}.pbody.pfar{fill:#C59B27}
+.pinw .pn{font-size:11px;font-weight:700;fill:#fff;text-anchor:middle}
+.chipbg{fill:light-dark(#fffdf9e6,#211816e6);stroke:var(--line)}
+.npt{fill:#9E2A2B}
+.rkey b.sk{background:#2f7a52}
+
+.ibtn{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--red);flex:none;text-decoration:none;cursor:pointer}
+.ibtn svg.lucide{width:18px!important;height:18px!important}
+.ibtn:active{background:var(--red);color:#fff}
+.acts{display:flex;gap:6px;flex:none}.acts.end{justify-content:flex-end;margin-top:8px}
+.zr{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:4px}
+.zr .zh{font-size:14px;color:var(--soft);min-width:0;overflow-wrap:anywhere}
+.ib{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;border:1px solid var(--line);background:var(--bg);color:var(--soft);vertical-align:middle;padding:0;cursor:pointer;position:relative;top:-1px}
+.ib svg.lucide{width:14px!important;height:14px!important}
+.ib::after{content:"";position:absolute;inset:-11px}
+.ib.on{background:var(--gold);border-color:var(--gold);color:#1F1F1F}
+.tipc{margin-top:6px}
+.tipc p{font-size:14px!important;color:var(--soft)}
+.infob{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:99px;padding:6px 12px;font-size:14px;min-height:36px;margin-bottom:10px}
+.infob svg.lucide{width:16px;height:16px;color:var(--gold)}
+.infob.hot{border-color:var(--gold)}
+.infob.on{background:var(--gold);color:#1F1F1F}
+.dn .tipc{margin:-2px 0 12px}
+.rlegs li{grid-template-columns:40px minmax(0,1fr) 38px!important}
+section h2 .ib{width:24px;height:24px}
+
+.rline{list-style:none;margin:10px 0 0;padding:0;position:relative}
+.rstop{display:grid;grid-template-columns:30px minmax(0,1fr);gap:10px;align-items:center;position:relative}
+.rstop .rd{width:28px;height:28px;border-radius:50%;background:#9E2A2B;color:#fff;font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 3px var(--card),0 0 0 5px #9E2A2B33;position:relative;z-index:1}
+.rstop.st .rd{background:#2f7a52;box-shadow:0 0 0 3px var(--card),0 0 0 5px #2f7a5233}.rstop.en .rd{background:#1F1F1F}.rstop.fr .rd{background:#C59B27}
+.rnm b{display:block;font-size:15px;font-weight:600;line-height:1.3}.rnm small{color:var(--soft);font-size:12.5px}
+.rleg{display:grid;grid-template-columns:30px minmax(0,1fr) 34px;gap:10px;align-items:center;min-height:42px}
+.rl{justify-self:center;width:4px;height:100%;min-height:42px;background:#9E2A2B;border-radius:2px}
+.rleg.far .rl{background:repeating-linear-gradient(#C59B27 0 6px,transparent 6px 11px)}
+.lgi{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--soft)}.lgi svg.lucide{width:16px;height:16px;color:var(--red)}
+.ibtn.sm{width:32px;height:32px;border-radius:10px}
+
+#mapv{position:fixed;inset:0;z-index:35;background:var(--bg)}#mapv[hidden]{display:none}
+#lmap{position:absolute;inset:0}
+.mapx{position:absolute;top:calc(12px + env(safe-area-inset-top,0px));right:12px;z-index:1000;width:44px;height:44px;border-radius:50%;border:0;background:#fff;color:#1F1F1F;box-shadow:0 2px 10px #0004;display:flex;align-items:center;justify-content:center}
+.mapn{position:absolute;left:12px;right:12px;bottom:calc(24px + env(safe-area-inset-bottom,0px));z-index:1000;background:#fffffff0;color:#1F1F1F;border-radius:12px;padding:8px 12px;font-size:13px;box-shadow:0 2px 10px #0003}
+.lpin{width:30px;height:30px;border-radius:50%;color:#fff;font-weight:700;font-size:12px;display:flex;align-items:center;justify-content:center;border:2px solid #fff;box-shadow:0 2px 6px #0006}
+.leaflet-container{font-family:inherit}
+
+#ph{position:fixed;inset:0;z-index:40;background:#1f1f1fb3;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;padding:16px}#ph[hidden]{display:none}
+.phc{position:relative;width:100%;max-width:480px;max-height:90%;overflow:auto;background:var(--bg);border-radius:20px;box-shadow:0 20px 50px #0005}
+.phc .mapx{top:10px!important;right:10px}
+.phi{min-height:200px;background:#1F1F1F;display:flex;align-items:center;justify-content:center;border-radius:20px 20px 0 0;overflow:hidden}
+.phi img{width:100%;max-height:60vh;object-fit:cover;display:block}
+.phl{color:#fff;padding:20px;font-size:14px;text-align:center}
+.pht{padding:12px 16px 16px}.pht b{font-size:18px}.pht p{margin:6px 0 0;font-size:14px}
+</style>
+<script>
+{
+const S={get(k,d){try{const v=localStorage.getItem('bj27-'+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem('bj27-'+k,JSON.stringify(v))}catch(e){}}};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const UA=navigator.userAgent||'',IOS=/iPhone|iPad|iPod/.test(UA)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1),AND=/Android/.test(UA);
+const map=zh=>'https://uri.amap.com/search?keyword='+encodeURIComponent(zh)+'&city=%E5%8C%97%E4%BA%AC&callnative=1&src=bjtrip';
+const mapWeb=zh=>'https://uri.amap.com/search?keyword='+encodeURIComponent(zh)+'&city=%E5%8C%97%E4%BA%AC&callnative=1';
+const $=id=>document.getElementById(id);
+const SH={};
+const PHOTO=[["北京首都国际机场", "Beijing_Capital_International_Airport"], ["故宫", "Forbidden_City"], ["天安门广场", "Tiananmen_Square"], ["景山", "Jingshan_Park"], ["颐和园", "Summer_Palace"], ["慕田峪", "Mutianyu"], ["什刹海", "Shichahai"], ["南锣鼓巷", "Nanluoguxiang"], ["天坛", "Temple_of_Heaven"], ["环球", "Universal_Studios_Beijing"], ["王府井步行街", "Wangfujing"], ["北海公园", "Beihai_Park"], ["雍和宫", "Yonghe_Temple"], ["鼓楼", "Drum_Tower_of_Beijing"], ["前门", "Qianmen"], ["中国国家博物馆", "National_Museum_of_China"], ["798", "798_Art_Zone"], ["四季民福", "Peking_duck"], ["全聚德", "Quanjude"], ["大董", "Peking_duck"], ["东来顺", "Donglaishun"], ["南门涮肉", "Instant-boiled_mutton"], ["聚宝源", "Instant-boiled_mutton"], ["庆丰包子铺", "Baozi"], ["炸酱面", "Zhajiangmian"], ["护国寺小吃", "Beijing_cuisine"], ["局气", "Beijing_cuisine"], ["费大厨", "Hunan_cuisine"], ["巴奴", "Hot_pot"], ["牛New", "Sukiyaki"], ["很久以前羊肉串", "Chuanr"], ["外婆家", "Zhejiang_cuisine"], ["稻香村", "Daoxiangcun"]];const phKey=zh=>{const f=PHOTO.find(p=>zh.includes(p[0]));return f?f[1]:null};
+const acts=(zh,th='')=>`<button class="ibtn" data-big="${esc(zh)}" data-th="${esc(th)}" aria-label="ยื่นให้ดูเต็มจอ" title="ยื่นให้ดู"><i data-lucide="maximize-2"></i></button><button class="ibtn" data-cp="${esc(zh)}" aria-label="คัดลอกชื่อจีน" title="คัดลอก"><i data-lucide="copy"></i></button><a class="ibtn" href="${map(zh.split(' ')[0])}" target="_blank" rel="noopener" aria-label="เปิดแผนที่" title="แผนที่"><i data-lucide="map-pin"></i></a>`;
+
+/* ---------- tabs ---------- */
+const TABS=[['home','หน้าแรก','house'],['plan','แพลน','map'],['show','การสื่อสาร','languages'],['explore','กิน/เที่ยว','utensils'],['money','เงิน','banknote'],['prep','เตรียมตัว','list-checks']];
+const SEC={home:['home'],plan:['plan'],show:['show'],explore:['explore'],money:['money'],prep:['prep'],sos:['sos']};
+const scrollApp=o=>{const sc=$('scr');(getComputedStyle(sc).overflowY==='auto'?sc:window).scrollTo(o)};
+const ic=()=>{try{window.lucide&&lucide.createIcons()}catch(e){}};
+const toast=t=>{const el=$('toast');el.textContent=t;el.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove('on'),1600)};
+function cp(t){const ok=()=>toast('คัดลอกแล้ว: '+t.slice(0,24));const fb=()=>{const a=document.createElement('textarea');a.value=t;a.style.position='fixed';a.style.opacity=0;document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(e){toast('คัดลอกไม่ได้ กดค้างที่ข้อความแทน')}a.remove()};try{navigator.clipboard.writeText(t).then(ok,fb)}catch(e){fb()}}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-cp]');if(b){e.stopPropagation();cp(b.dataset.cp)}},true);
+let tab='home';
+function showTab(id){if(!SEC[id])id='home';tab=id;S.set('tab',id);document.body.dataset.tab=id;const on=SEC[id];['home','plan','show','explore','money','prep','sos'].forEach(t=>{$(t).hidden=!on.includes(t)});$('tabs').querySelectorAll('button').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===id));ic()}
+$('tabs').innerHTML=TABS.map(([t,l,i])=>`<button role="tab" data-t="${t}"><i data-lucide="${i}"></i>${l}</button>`).join('');
+$('sosBtn').addEventListener('click',()=>{showTab('sos');scrollApp({top:0,behavior:'smooth'})});
+$('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b){showTab(b.dataset.t);scrollApp({top:0})}});
+
+/* ---------- countdown ---------- */
+const dep=new Date('2027-01-14T23:40:00+07:00'),ret=new Date('2027-01-18T21:20:00+07:00');
+const fmtT=(tz)=>new Intl.DateTimeFormat('th-TH',{timeZone:tz,hour:'2-digit',minute:'2-digit',hour12:false}).format(new Date());
+const fmtD=(tz)=>new Intl.DateTimeFormat('th-TH',{timeZone:tz,weekday:'short',day:'numeric',month:'short'}).format(new Date());
+const p2=n=>String(n).padStart(2,'0');
+function cd(){$('tTH').textContent=fmtT('Asia/Bangkok');$('tCN').textContent=fmtT('Asia/Shanghai');$('dTH').textContent=fmtD('Asia/Bangkok');$('dCN').textContent=fmtD('Asia/Shanghai');
+const n=new Date();let L,h;
+if(n<dep){const d=dep-n,D=Math.floor(d/864e5),H=Math.floor(d%864e5/36e5),M=Math.floor(d%36e5/6e4),S=Math.floor(d%6e4/1e3);L='นับถอยหลังถึงวันบิน · พฤ. 14 ม.ค. 23:40';h=[[D,'วัน'],[p2(H),'ชม.'],[p2(M),'นาที'],[p2(S),'วินาที']].map(x=>`<div><b>${x[0]}</b><span>${x[1]}</span></div>`).join('')}
+else if(n<ret){const day=Math.floor((n-new Date('2027-01-15T00:00:00+08:00'))/864e5)+1;L='กำลังเที่ยว';h=`<div class="w"><b>วันที่ ${Math.max(1,Math.min(4,day))}</b><span>ของทริป ขอให้สนุก</span></div>`}
+else{L='จบทริปแล้ว';h=`<div class="w"><b>ยินดีต้อนรับกลับบ้าน</b><span>ดูยอดค่าใช้จ่ายในแท็บแปลงเงิน</span></div>`}
+$('cdL').textContent=L;$('cdV').innerHTML=h}
+cd();setInterval(cd,1000);
+
+/* ---------- itinerary ---------- */
+const DAYS=[
+{k:'d14',l:'พฤ. 14',s:'บินออก',note:'วันนี้ใช้เวลาไทย',items:[
+['21:00','ถึงสุวรรณภูมิ เช็คอินการบินไทย','','ระหว่างรอ เปิด eSIM/โรมมิ่งให้พร้อม และล็อกอิน Alipay ไว้ก่อน'],
+['23:40','TG674 ออกเดินทาง','','นอนบนเครื่องให้ได้มากที่สุด พรุ่งนี้เริ่มเช้ามาก']]},
+{k:'d15',l:'ศ. 15',s:'ต้องห้าม + ฤดูร้อน',note:'ตั๋วพระราชวังต้องห้ามของวันนี้เปิดขายราว ศ. 8 ม.ค. 20:00 เวลาปักกิ่ง (19:00 เวลาไทย) หมดเร็วมาก ต้องใช้เลขพาสปอร์ต',items:[
+['05:20','ถึงปักกิ่ง เข้าโรงแรม','建国·璞隐酒店(北京天安门王府井店)','',[
+['05:20','ลงที่สนามบิน Capital T3','北京首都国际机场3号航站楼','ผ่าน ตม. รับกระเป๋า ใส่เสื้อกันหนาวก่อนออกจากอาคาร'],
+['06:30','นั่ง Didi/แท็กซี่เข้าโรงแรม','','ราว 40–60 นาที ใช้การ์ด “โรงแรม” ในแท็บยื่นให้ดู'],
+['07:30','ฝากกระเป๋า ขอ early check-in','','ถ้ายังเข้าห้องไม่ได้ ฝากกระเป๋าแล้วออกเที่ยวต่อ'],
+['08:00','อาหารเช้า ซาลาเปาร้านชิ่งเฟิง','庆丰包子铺','ซาลาเปาไส้หมูกับโจ๊ก ราคาย่อมเยา']]],
+['08:45','พระราชวังต้องห้าม','故宫博物院','หน้าหนาวเข้าได้ถึง 15:30 · ต้องจองตั๋วล่วงหน้า (วิธีจองอยู่ในแท็บเตรียมตัว) · เช่า audio guide ภาษาไทยได้',[
+['08:45','จัตุรัสเทียนอันเหมิน','天安门广场','ต้องจองเข้าล่วงหน้าผ่านมินิโปรแกรม และพกพาสปอร์ต'],
+['09:15','เข้าพระราชวังทางประตูอู่เหมิน','故宫 午门','ใช้เวลา 3 ชม.ขึ้นไป ออกทางประตูเสินอู่ 神武门 ด้านเหนือ'],
+['12:30','สวนจิ่งซาน ชมวิวพระราชวังจากเนิน','景山公园','อยู่ตรงข้ามประตูทางออกเหนือ ขึ้นเนินราว 10 นาที']]],
+['13:00','มื้อกลางวันร้านลุงแว่น','金鱼胡同地铁站 C口 对面','ร้านตรงข้ามสถานี Jinyu Hutong ทางออก C หน้าโรงแรม (แนะนำจากกลุ่ม FB) · ถ้าห้องพร้อมแวะเช็คอินเปลี่ยนเสื้อผ้าก่อนออก'],
+['13:45','พระราชวังฤดูร้อน อี๋เหอหยวน','颐和园 东宫门','อุทยานหลวงริมทะเลสาบคุนหมิง หน้าหนาวทะเลสาบเป็นน้ำแข็ง · อาคารด้านในปิด 16:30 ไปให้ถึงก่อน 15:00 · วันนี้ไม่มีงีบ เหนื่อยแน่ ใส่รองเท้าสบาย',[
+['13:45','นั่ง Didi ไปประตูตะวันออก','颐和园 东宫门','ราว 45–60 นาที'],
+['14:40','ตำหนักเหรินโซ่วเตี้ยน','仁寿殿','ใกล้ประตูตะวันออก จุดเริ่มเดิน'],
+['15:00','ระเบียงยาว','长廊','ระเบียงไม้ทาสีลายยาวริมทะเลสาบ'],
+['15:30','หอพระพุทธเจ้า','佛香阁','บนเนินว่านโซ่วซาน วิวทะเลสาบทั้งหมด ต้องใช้ตั๋วรวม · เข้าได้ถึงราว 16:00'],
+['16:10','ลานสเก็ตน้ำแข็งทะเลสาบคุนหมิง','颐和园冰场','ลานน้ำแข็งบนทะเลสาบใกล้สะพาน 17 ช่อง มีสเก็ตและเลื่อนน้ำแข็งให้เช่า · เปิดเฉพาะช่วงน้ำแข็งหนาพอ (ราว ปลาย ธ.ค.–ต้น ก.พ.) เช็กก่อนไป'],
+['16:50','สะพาน 17 ช่อง ชมพระอาทิตย์ตก','十七孔桥','พระอาทิตย์ตกราว 17:15 แสงส่องลอดช่องสะพานสวยมาก']
+['17:30','นั่ง Didi กลับโรงแรม เช็คอิน','建国·璞隐酒店(北京天安门王府井店)','ช่วงเย็นรถติด เผื่อเวลา 1 ชม. · กดบัตรคิวร้านเป็ดออนไลน์ระหว่างทาง']]],
+['18:45','มื้อเย็นเป็ดปักกิ่ง และเดินหวังฝูจิ่ง','四季民福烤鸭店(故宫店)','',[
+['18:45','เป็ดปักกิ่งร้านซื่อจี้หมินฝู (Peking Chamber)','四季民福烤鸭店(故宫店)','คนในกลุ่ม FB แนะนำ 6 คน คิวยาว รับบัตรคิวก่อนเวลา · ถ้าคิวยาวเกินไป ไปห้าง APM แทน: Grandma\'s Home 外婆家 หรือ Banu Hotpot'],
+['20:30','เดินถนนหวังฝูจิ่ง','王府井步行街','ห่างโรงแรมราว 200 ม. มีห้าง APM และร้านขนม 稻香村']]]]},
+{k:'d16',l:'ส. 16',s:'กำแพง + ซานหลี่ถุน',note:'บนกำแพงลมแรงและพื้นอาจเป็นน้ำแข็ง ใส่รองเท้าพื้นกันลื่น',items:[
+['07:10','กำแพงเมืองจีน มู่เถียนยู่','慕田峪长城','ไปด้วยรถบัสท่องเที่ยวจากเฉียนเหมิน ไป-กลับ 80 หยวน รวมทั้งวันราว 260 หยวน',[
+['07:10','ไปสถานีเฉียนเหมิน ทางออก C','前门地铁站 C口','Didi ราว 10–15 นาที หรือรถไฟใต้ดินมาลงสถานี 前门'],
+['07:40','รอที่ป้ายรถบัสข้างประตูเจิ้งหยางเหมิน','前门 旅游公交 去慕田峪长城','ป้ายสีน้ำเงิน “去往慕田峪长城的游客…” · รอบแรกราว 08:00 (บางรีวิวว่า 07:00)'],
+['08:00','ขึ้นรถ จ่ายค่ารถไป-กลับ 80 หยวน','','ซื้อแพ็กเกจตั๋วกำแพงจากพนักงานบนรถ เดินทางราว 1.5 ชม.'],
+['09:30','ลงรถที่ลานจอด P4','慕田峪长城 P4停车场','จำจุดนี้ ขากลับขึ้นที่เดิม · ถามเวลารถขากลับก่อนลง'],
+['09:45','ขึ้น chairlift ไปบนกำแพง','慕田峪长城 索道','ตั๋วใบเดียวแตะทั้งขาขึ้นและขาลง'],
+['10:00','เดินเล่นบนกำแพง ถ่ายรูป','',''],
+['12:00','ลงด้วยสไลเดอร์ toboggan','慕田峪长城 滑道',''],
+['12:30','อาหารกลางวันเชิงเขา แล้วกลับขึ้นรถที่ P4','','']],'mty'],
+['17:00','ถนนคนเดินซานหลี่ถุน และมื้อเย็น','三里屯太古里','ย่านช้อปปิ้งทันสมัย ไฟสวยตอนค่ำ ร้านแบรนด์ คาเฟ่ และร้านอาหารเยอะ',[
+['17:00','จากเฉียนเหมินนั่ง Didi ไปซานหลี่ถุน','三里屯太古里','ราว 30–40 นาที (รถบัสกลับมาลงที่เฉียนเหมิน)'],
+['17:40','เดินไท่กู๋หลี่ฝั่งใต้และฝั่งเหนือ','三里屯太古里南区','ฝั่งใต้ร้านแบรนด์และคาเฟ่ ฝั่งเหนือร้านดีไซเนอร์ เดินชิลราว 1–1.5 ชม.'],
+['19:00','มื้อเย็นในย่านซานหลี่ถุน','三里屯太古里','ร้านอาหารเยอะทั้งจีนและนานาชาติ เปิด Dianping ค้นหา 三里屯 美食 เลือกร้านคะแนนสูงใกล้ตัว'],
+['20:30','Didi กลับโรงแรม','建国·璞隐酒店(北京天安门王府井店)','ราว 20–30 นาที']]]]},
+{k:'d17',l:'อา. 17',s:'ยูนิเวอร์แซล',note:'วันอาทิตย์คนเยอะ ซื้อ Express Pass ล่วงหน้าคุ้ม · เวลาเปิดปิดเปลี่ยนตามวัน เช็กในแอพ Universal Beijing Resort ก่อน 1 วัน',items:[
+['07:45','ยูนิเวอร์แซล ปักกิ่ง ทั้งวัน','北京环球度假区','มีทริคทางลัดไปโซน Harry Potter ในขั้นตอนย่อย',[
+['07:45','เดินทางไปยูนิเวอร์แซล','北京环球度假区','Didi ราว 50–60 นาที หรือรถไฟใต้ดินสาย 1 จากสถานี 王府井 ไปสถานี 环球度假区 (บางขบวนต้องเปลี่ยนที่ 四惠东)'],
+['09:00','เข้าสวนสนุกตอนเปิด','北京环球影城','ถ้าจะไป Harry Potter ก่อน ใช้ทางลัดผ่านซุ้มสีชมพูในโซนมินเนี่ยน (ดูภาพด้านล่าง)'],
+['12:00','อาหารกลางวันในสวน','','เลือกร้านในร่ม คิวกลางแจ้งหนาวมาก พกแผ่นแปะร้อน'],
+['13:00','Kung Fu Panda, Jurassic World, Minions','',''],
+['17:30','ออกจากสวนสนุก กดคิว New Sukiyaki ออนไลน์','','กดรับบัตรคิวสาขาห้าง APM ผ่าน Dianping / Meituan ระหว่างนั่งรถกลับ ใช้เวลาราว 1 ชม.']],'usj'],
+['19:00','บุฟเฟ่ต์ New Sukiyaki ห้าง APM','牛New寿喜烧(王府井apm店)','บุฟเฟ่ต์สุกี้ยากี้ ห้าง APM ถนนหวังฝูจิ่ง เดินจากโรงแรมได้ · ชุดละ 159–399 หยวน · คนในกลุ่ม FB กินชุด 189',[
+['','เลือกชุด','','159/189: เนื้อวัวธรรมดา เนื้อแกะ หอยนางรม กุ้ง ไม่อั้น · 229/249: เพิ่มวากิวคุณภาพดี · ระดับสูงสุดได้วากิว M7–M9'],
+['','ของที่เติมได้ไม่อั้นทุกชุด','','อาหารทะเล ซาชิมิ ของหวาน และโอเด้ง'],
+['','ถ้าคิวยาวเกินไป','东来顺饭庄(王府井总店)','ในห้างเดียวกันมีตงไหลซุ่น (หม้อไฟทองแดง) และ Grandma\'s Home'],
+['21:00','กลับโรงแรม เก็บกระเป๋า','','พรุ่งนี้เช็คเอาท์ 12:00']]]]},
+{k:'d18',l:'จ. 18',s:'เทียนถาน · บินกลับ',note:'วันจันทร์ พระราชวังต้องห้ามและพิพิธภัณฑ์แห่งชาติปิด · ห้องเช็คเอาท์ 12:00 ฝากกระเป๋าที่โรงแรมได้',items:[
+['08:00','หอฟ้าเทียนถาน','天坛公园','ช่วงเช้ามีคนท้องถิ่นรำไทเก็กในสวน · รถไฟใต้ดินสาย 5 สถานี 天坛东门'],
+['10:45','เช็คเอาท์ อาหารกลางวัน ซื้อของฝาก','','',[
+['10:45','กลับโรงแรม เช็คเอาท์ ฝากกระเป๋า','',''],
+['11:30','อาหารกลางวันใกล้โรงแรม','金鱼胡同地铁站 C口 对面','ถ้าวันศุกร์ยังไม่ได้ลองร้านลุงแว่น มากินตอนนี้ได้ หรือซื้อขนม 稻香村 เป็นของฝาก']]],
+['13:30','ไปสนามบิน บินกลับ','北京首都国际机场3号航站楼','',[
+['13:30','ออกไปสนามบิน Capital T3','北京首都国际机场3号航站楼','ราว 45–60 นาที เผื่อรถติด'],
+['17:05','TG615 ออกเดินทาง','','ถึงสุวรรณภูมิ 21:20 เวลาไทย']]]]}];
+const TR={'d15-0':'Didi/แท็กซี่ราว 40–60 นาที หรือ Airport Express ไปสถานี 东直门 แล้วต่อรถไฟใต้ดิน','d15-1':'เดินจากโรงแรมราว 20–25 นาที หรือรถไฟใต้ดินสาย 1 สถานี 天安门东','d15-2':'เดินจากสวนจิ่งซาน ราว 25 นาที หรือ Didi ระยะสั้น','d15-3':'Didi ราว 45–60 นาที หรือรถไฟใต้ดินสาย 4 สถานี 北宫门 / 西苑 (ต่อหลายสาย ใช้เวลานานกว่า)','d15-4':'เดินจากโรงแรม หรือ Didi ระยะสั้น','d16-0':'รถไฟใต้ดินสาย 2 สถานี 前门 ทางออก C แล้วต่อรถบัสท่องเที่ยว','d16-1':'Didi จากเฉียนเหมินราว 30–40 นาที หรือรถไฟใต้ดินสาย 10 สถานี 团结湖 แล้วเดินราว 15 นาที','d17-0':'รถไฟใต้ดินสาย 1 สถานี 王府井 ไปสถานี 环球度假区 หรือ Didi ราว 1 ชม.','d17-2':'เดินจากโรงแรมไปห้าง APM ราว 5 นาที','d18-0':'รถไฟใต้ดินสาย 5 สถานี 天坛东门','d18-2':'Didi/แท็กซี่ราว 45–60 นาที หรือ Airport Express จากสถานี 东直门'};
+const ROUTES={"d15": [["สนามบิน PEK T3", "北京首都国际机场3号航站楼", 40.052, 116.613, 1, "05:20", ""], ["โรงแรม (ฝากกระเป๋า)", "建国·璞隐酒店(北京天安门王府井店)", 39.9145, 116.4125, 0, "07:30", "Didi"], ["จัตุรัสเทียนอันเหมิน", "天安门广场", 39.9055, 116.3976, 0, "08:45", "เดิน / รถไฟใต้ดิน"], ["พระราชวังต้องห้าม", "故宫博物院 午门", 39.915, 116.3972, 0, "09:15", "เดิน"], ["สวนจิ่งซาน", "景山公园", 39.9255, 116.3965, 0, "12:30", "เดิน"], ["ลุงแว่น (มื้อกลางวัน)", "金鱼胡同地铁站 C口", 39.915, 116.4132, 0, "13:00", "Didi"], ["พระราชวังฤดูร้อน", "颐和园 东宫门", 39.999, 116.2755, 1, "14:40", "Didi"], ["ซื่อจี้หมินฝู (เป็ด)", "四季民福烤鸭店(故宫店)", 39.914, 116.4035, 0, "18:45", "Didi"], ["ถนนหวังฝูจิ่ง", "王府井步行街", 39.912, 116.4108, 0, "20:30", "เดิน"]], "d16":[["โรงแรม", "建国·璞隐酒店(北京天安门王府井店)", 39.9145, 116.4125, 0, "07:10", ""], ["เฉียนเหมิน ทางออก C", "前门地铁站 C口", 39.8995, 116.3978, 0, "07:40", "Didi / รถไฟใต้ดิน"], ["กำแพงมู่เถียนยู่", "慕田峪长城", 40.4319, 116.5704, 1, "09:30", "รถบัสท่องเที่ยว"], ["เฉียนเหมิน (ลงรถบัส)", "前门", 39.8995, 116.3978, 0, "16:30", "รถบัสท่องเที่ยว"], ["ซานหลี่ถุน ไท่กู๋หลี่", "三里屯太古里", 39.9335, 116.454, 0, "17:40", "Didi"], ["โรงแรม", "建国·璞隐酒店(北京天安门王府井店)", 39.9145, 116.4125, 0, "21:00", "Didi"]], "d17": [["โรงแรม", "建国·璞隐酒店(北京天安门王府井店)", 39.9145, 116.4125, 0, "07:45", ""], ["ยูนิเวอร์แซล", "北京环球度假区", 39.855, 116.674, 1, "09:00", "รถไฟใต้ดิน / Didi"], ["New Sukiyaki ห้าง APM", "王府井apm", 39.9135, 116.4105, 0, "19:00", "รถไฟใต้ดิน / Didi"], ["โรงแรม", "建国·璞隐酒店(北京天安门王府井店)", 39.9145, 116.4125, 0, "21:00", "เดิน"]], "d18": [["โรงแรม", "建国·璞隐酒店(北京天安门王府井店)", 39.9145, 116.4125, 0, "07:40", ""], ["หอฟ้าเทียนถาน", "天坛公园 东门", 39.8822, 116.421, 0, "08:00", "รถไฟใต้ดิน / Didi"], ["โรงแรม + ลุงแว่น", "金鱼胡同地铁站 C口", 39.915, 116.4132, 0, "10:45", "รถไฟใต้ดิน / Didi"], ["สนามบิน PEK T3", "北京首都国际机场3号航站楼", 40.052, 116.613, 1, "14:30", "Didi"]]};
+const hav=(a,b)=>{const r=Math.PI/180,dl=(b[2]-a[2])*r,dg=(b[3]-a[3])*r,x=Math.sin(dl/2)**2+Math.cos(a[2]*r)*Math.cos(b[2]*r)*Math.sin(dg/2)**2;return 12742*Math.asin(Math.sqrt(x))};
+const navUrl=(a,b,m)=>'https://uri.amap.com/navigation?from='+a[3]+','+a[2]+','+encodeURIComponent(a[1])+'&to='+b[3]+','+b[2]+','+encodeURIComponent(b[1])+'&mode='+m+'&coordinate=wgs84&callnative=1&src=bjtrip';
+function rMap(){const P=ROUTES[day],box=$('rmap');if(!P){box.hidden=true;return}box.hidden=false;
+const mi=m=>/เดิน/.test(m)&&!/\//.test(m)?'footprints':/บัส/.test(m)?'bus':/ใต้ดิน/.test(m)?'train-front':'car';
+$('rline').innerHTML=P.map((p,i)=>{let leg='';if(i>0){const a=P[i-1],d=hav(a,p),m=d<1.6?'walk':'car';leg=`<li class="rleg${a[4]||p[4]?' far':''}"><span class="rl"></span><span class="lgi"><i data-lucide="${mi(p[6])}"></i>${esc(p[6]||'')} · ${d<1?Math.round(d*1000)+' ม.':d.toFixed(d<10?1:0)+' กม.'}</span><a class="ibtn sm" href="${navUrl(a,p,m)}" target="_blank" rel="noopener" aria-label="นำทาง ${esc(a[0])} ไป ${esc(p[0])}" title="นำทาง"><i data-lucide="navigation"></i></a></li>`}
+const cls=i===0?'st':i===P.length-1?'en':p[4]?'fr':'';return leg+`<li class="rstop ${cls}"><span class="rd">${i+1}</span><span class="rnm"><b>${esc(p[0])}</b><small>${p[5]}${p[4]?' · นอกเมือง':''}</small></span></li>`}).join('')}
+
+const done=S.get('done',{});
+let day=S.get('day',null);
+if(!day){const n=new Date(),bj=new Date(n.getTime()+n.getTimezoneOffset()*6e4+8*36e5),d=bj.getFullYear()===2027&&bj.getMonth()===0?bj.getDate():0;day=d>=14&&d<=18?'d'+d:'d15'}
+function rDays(){$('days').innerHTML=DAYS.map(d=>`<button data-k="${d.k}" aria-pressed="${d.k===day}"><b>${d.l} ม.ค.</b><small>${d.s}</small></button>`).join('');
+const D=DAYS.find(d=>d.k===day);
+$('dayNote').innerHTML=D.note?`<div class="dn"><button class="infob${D.k==='d18'||D.k==='d15'?' hot':''}" data-tip aria-expanded="false"><i data-lucide="info"></i>ข้อควรรู้วันนี้</button><div class="tipc note ${D.k==='d18'?'warn':''}" hidden>${D.note}</div></div>`:'';
+/*plan*/const sh=zh=>zh?acts(zh):'';
+D.items.forEach((it,i)=>{if(it[4])SH[D.k+'-'+i]={t:it[1],tm:it[0],sub:it[4],g:it[5]}});
+rMap();
+$('tl').innerHTML=D.items.map((it,i)=>{const id=D.k+'-'+i,c=!!done[id],sub=it[4];return `<li class="${c?'done':''}"><time>${it[0]}</time><input type="checkbox" data-id="${id}" ${c?'checked':''} aria-label="ทำแล้ว ${esc(it[1])}"><div><h3>${it[1]}${it[3]||TR[id]?` <button class="ib" data-tip aria-label="คำแนะนำ" aria-expanded="false"><i data-lucide="info"></i></button>`:''}</h3>${it[3]||TR[id]?`<div class="tipc" hidden>${it[3]?`<p>${it[3]}</p>`:''}${TR[id]?`<p class="tr"><i data-lucide="train-front"></i><span>${TR[id]}</span></p>`:''}</div>`:''}<div class="zr">${it[2]?`<span class="zh">${it[2]}</span><span class="acts">${acts(it[2],it[1])}</span>`:''}</div>${sub?`<button class="subbtn" data-sheet="${id}"><i data-lucide="list-ordered"></i>ขั้นตอนย่อย ${sub.length} ข้อ${it[5]?' · พร้อมภาพจากคลิป':''}<i data-lucide="chevron-right"></i></button>`:''}</div></li>`}).join('');
+ic();
+}
+const GUIDES={mty:[
+['m9.jpg','เป้าหมาย: กำแพงเมืองจีน Mutianyu ด้วยรถบัสไป-กลับ 80 หยวน'],
+['m1.jpg','นั่งรถไฟใต้ดินสาย 2 ลงสถานี Qianmen (前门) ออกทางออก C'],
+['m2.jpg','มองหาป้ายสีน้ำเงินนี้ ข้างประตูเจิ้งหยางเหมิน แล้วรอขึ้นรถตรงนี้'],
+['m3.jpg','รอบเช้าสุด 08:00 (ช่วงธันวาคม บางรีวิวว่ามีรอบ 07:00)'],
+['m4.jpg','ก่อนขึ้นรถจ่ายค่ารถบัสไป-กลับ 80 หยวน'],
+['m10.jpg','พนักงานบนรถแจกเอกสารแพ็กเกจตั๋ว อ่านก่อนเลือก'],
+['m5.jpg','คลิปซื้อแพ็กเกจ chairlift ขึ้น + toboggan ลง 180 หยวน (รวมตั๋วเข้าและ shuttle)'],
+['m6.jpg','ตั๋วใบเดียว แตะขึ้น chairlift และแตะลง toboggan'],
+['m7.jpg','ขึ้นและลงรถบัสที่ลานจอด P4 ลงตรงไหนขึ้นตรงนั้น'],
+['m8.jpg','สรุปทั้งวัน 260 หยวน ราว 1,320 บาท']],usj:[
+['u1.jpg','ทางลัดที่ Universal Studios Beijing'],
+['u2.jpg','เข้าประตูแล้วเลี้ยวขวาไปโซนมินเนี่ยน (Super Silly Fun Land)'],
+['u3.jpg','ซุ้มประตูสีชมพูนี้คือทางลัด เดินลอดเข้าไป'],
+['u4.jpg','ตำแหน่งบนแผนที่ในแอพ: ซุ้มสีชมพูข้าง Super Silly Fun Land'],
+['u5.jpg','ทะลุไปอีกฝั่งของโซน แล้วเดินต่อ'],
+['u6.jpg','ถึงโซน Harry Potter เร็วกว่าเดินอ้อม']],fc:[
+['f1.jpg','สรุป: พระราชวังต้องห้ามจองล่วงหน้า 7 วัน 19:00 เวลาไทย · พิพิธภัณฑ์แห่งชาติ 16:00 เวลาไทย'],
+['f2.jpg','เข้าเว็บ bookingticket.dpm.org.cn กด Register / Sign in'],
+['f3.jpg','ใส่อีเมล ขอรหัสยืนยัน แล้วกรอกรหัส'],
+['f4.jpg','เปิดจองล่วงหน้า 7 วัน 20:00 จีน = 19:00 ไทย'],
+['f5.jpg','เลือกวัน ช่องเทาคือ Sold out'],
+['f6.jpg','ดูราคาแล้วกด I got it'],
+['f7.jpg','กรอกชื่อและเลขพาสปอร์ตให้ตรงเล่ม'],
+['f8.jpg','เลือกตั๋วเข้า + ห้องนาฬิกา / ห้องสมบัติ'],
+['f9.jpg','ยืนยัน จ่ายเงิน วันจริงสแกนพาสปอร์ตเข้าประตูอู่เหมิน']]};
+for(const k in GUIDES)$('gal-'+k).innerHTML=GUIDES[k].map((g,i)=>`<figure><img src="img/${g[0]}" alt="${esc(g[1])}" data-lb="${k}" data-i="${i}" role="button" tabindex="0" width="360" height="${k==='fc'?490:640}" class="${k==='fc'?'tall':''}"><figcaption><b>${i+1}</b>${g[1]}</figcaption></figure>`).join('');
+
+function openSheet(id){const d=SH[id];if(!d)return;$('shT').textContent=d.t;let h='';
+if(d.sub)h+=`<ol class="subl">${d.sub.map(x=>`<li><time>${x[0]}</time><div><b>${x[1]}</b>${x[2]?`<div class="shz"><button class="zhb zh" data-big="${esc(x[2])}" data-th="${esc(x[1])}">${x[2]}</button><button class="cpb" data-cp="${esc(x[2])}" aria-label="คัดลอกชื่อจีน"><i data-lucide="copy"></i></button></div>`:''}${x[3]?`<p>${x[3]}</p>`:''}</div></li>`).join('')}</ol>`;
+if(d.steps)h+=`<ol class="stp">${d.steps.map(x=>`<li>${x}</li>`).join('')}</ol>`;
+$('shB').innerHTML=h;if(d.g){const g=$(d.g);$('shB').appendChild(g);g.hidden=false}
+$('sheet').hidden=false;$('shB').scrollTop=0;ic();$('shX').focus()}
+function closeSheet(){['mty','usj','fc'].forEach(k=>{$('mtyHome').appendChild($(k));$(k).hidden=true});$('sheet').hidden=true}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-sheet]');if(b)openSheet(b.dataset.sheet)});
+$('shX').addEventListener('click',closeSheet);
+$('sheet').addEventListener('click',e=>{if(e.target.id==='sheet')closeSheet()});
+let LB={k:null,i:0};
+function lbShow(){const g=GUIDES[LB.k][LB.i];$('lbI').src='img/'+g[0];$('lbI').alt=g[1];$('lbC').textContent=(LB.i+1)+'/'+GUIDES[LB.k].length+' · '+g[1]}
+function lbOpen(k,i){LB={k,i:+i};lbShow();$('lb').hidden=false;$('lbX').focus()}
+const lbMove=d=>{const n=GUIDES[LB.k].length;LB.i=(LB.i+d+n)%n;lbShow()};
+document.addEventListener('click',e=>{const im=e.target.closest('img[data-lb]');if(im)lbOpen(im.dataset.lb,im.dataset.i)});
+document.addEventListener('keydown',e=>{const im=e.target.closest&&e.target.closest('img[data-lb]');if(im&&e.key==='Enter')lbOpen(im.dataset.lb,im.dataset.i);
+if(!$('lb').hidden){if(e.key==='ArrowLeft')lbMove(-1);if(e.key==='ArrowRight')lbMove(1);if(e.key==='Escape'){$('lb').hidden=true;e.stopPropagation()}}
+else if(!$('sheet').hidden&&e.key==='Escape')closeSheet()},true);
+$('lbP').addEventListener('click',()=>lbMove(-1));$('lbN').addEventListener('click',()=>lbMove(1));
+$('lbX').addEventListener('click',()=>{$('lb').hidden=true});
+$('lb').addEventListener('click',e=>{if(e.target.id==='lb')$('lb').hidden=true});
+let tx=null;$('lb').addEventListener('touchstart',e=>{tx=e.touches[0].clientX},{passive:true});$('lb').addEventListener('touchend',e=>{if(tx==null)return;const dx=e.changedTouches[0].clientX-tx;if(Math.abs(dx)>40)lbMove(dx<0?1:-1);tx=null});
+const PK=[
+['สายตะวันตก: ตั๋วเข้า + กระเช้าเคเบิล + shuttle','ไป-กลับ ¥180 · เที่ยวเดียว ¥140',0],
+['สายตะวันออก: ตั๋วเข้า + chairlift ขึ้น + shuttle (ลงด้วย toboggan ได้)','ไป-กลับ ¥180 · เที่ยวเดียว ¥140',1],
+['ขึ้นกระเช้าเคเบิลฝั่งตะวันตก + ลง toboggan ฝั่งตะวันออก + shuttle','¥240',0],
+['เส้นทางที่เอกสารแนะนำ: chairlift/toboggan ไป-กลับ + กระเช้าเคเบิลไป-กลับ + shuttle','¥320',0]];
+$('pk').innerHTML=PK.map(p=>`<div class="${p[2]?'hl':''}"><span>${p[0]}${p[2]?' · แบบที่คลิปซื้อ':''}</span><b>${p[1]}</b></div>`).join('');
+const gs=(k,d)=>{const g=$('gal-'+k),w=g.firstElementChild.getBoundingClientRect().width+10;g.scrollBy({left:d*w,behavior:'smooth'})};
+document.addEventListener('click',e=>{const p=e.target.closest('[data-gp]'),n=e.target.closest('[data-gn]');if(p)gs(p.dataset.gp,-1);if(n)gs(n.dataset.gn,1)});
+document.addEventListener('keydown',e=>{const g=e.target.closest&&e.target.closest('.gal');if(!g)return;const k=g.id.slice(4);if(e.key==='ArrowLeft')gs(k,-1);if(e.key==='ArrowRight')gs(k,1)});
+$('days').addEventListener('click',e=>{const b=e.target.closest('button');if(b){day=b.dataset.k;S.set('day',day);rDays()}});
+$('tl').addEventListener('change',e=>{const id=e.target.dataset.id;if(!id)return;e.target.checked?done[id]=1:delete done[id];S.set('done',done);e.target.closest('li').classList.toggle('done',e.target.checked)});
+rDays();
+
+/* ---------- show cards ---------- */
+const ADDR=[
+['โรงแรม (ที่พัก)','建国·璞隐酒店(北京天安门王府井店)','北京市东城区金鱼胡同19号'],
+['สนามบิน Capital อาคาร 3','北京首都国际机场 3号航站楼','T3 国际出发'],
+['จุดขึ้นรถบัสไปกำแพง (เฉียนเหมิน)','前门 旅游公交 去慕田峪长城','前门地铁站 C口 · 正阳门箭楼旁'],
+['กำแพงเมืองจีน มู่เถียนยู่ ลานจอด P4','慕田峪长城 P4停车场','北京市怀柔区渤海镇慕田峪村'],
+['ยูนิเวอร์แซล ปักกิ่ง','北京环球度假区','通州区 · 环球影城'],
+['พระราชวังต้องห้าม (ประตูทางเข้า)','故宫博物院 午门','东城区景山前街4号'],
+['หอฟ้าเทียนถาน (ประตูตะวันออก)','天坛公园 东门','东城区天坛东里甲1号'],
+['ถนนหวังฝูจิ่ง','王府井步行街','东城区王府井大街']];
+const PCAT=[{"c": "พื้นฐาน", "i": "hand", "items": [["สวัสดี", "你好", "nǐ hǎo", "หนี่ ห่าว"], ["ขอบคุณ", "谢谢", "xièxie", "เซี่ยเซีย"], ["ไม่เป็นไร", "不客气", "bú kèqi", "ปู๋ เค่อชี่"], ["ขอโทษ", "对不起", "duìbuqǐ", "ตุ้ยปู้ฉี่"], ["ขอโทษนะ / ขอทางหน่อย", "不好意思", "bù hǎoyìsi", "ปู้ ห่าวอี้ซือ"], ["ใช่ / ไม่ใช่", "是 / 不是", "shì / bú shì", "ซื่อ / ปู๋ซื่อ"], ["ได้ / ไม่ได้", "可以 / 不行", "kěyǐ / bù xíng", "เข่ออี่ / ปู้สิง"], ["โอเค ตกลง", "好的", "hǎo de", "ห่าว เตอ"], ["ฉันฟังไม่เข้าใจ", "我听不懂", "wǒ tīng bu dǒng", "หว่อ ทิง ปู้ ต่ง"], ["ช่วยพูดช้าๆ หน่อย", "请说慢一点", "qǐng shuō màn yìdiǎn", "ฉิ่ง ซัว ม่าน อี้เตี่ยน"], ["ช่วยพิมพ์ในมือถือให้ดูหน่อย", "请在手机上打字给我看", "qǐng zài shǒujī shàng dǎzì gěi wǒ kàn", "ฉิ่ง ไจ้ โส่วจี ซ่าง ต่าจื้อ เก๋ย หว่อ ค่าน"], ["ฉันเป็นคนไทย", "我是泰国人", "wǒ shì Tàiguó rén", "หว่อ ซื่อ ไท่กั๋ว เหริน"], ["พูดภาษาอังกฤษได้ไหม", "你会说英语吗?", "nǐ huì shuō Yīngyǔ ma", "หนี่ ฮุ่ย ซัว อิงหวี่ มา"]]}, {"c": "แท็กซี่ / Didi", "i": "car", "items": [["พาไปที่อยู่นี้ด้วย", "请带我去这个地址", "qǐng dài wǒ qù zhège dìzhǐ", "ฉิ่ง ไต้ หว่อ ชวี่ เจ้อเก้อ ตี้จื่อ"], ["ไปที่นี่เท่าไหร่", "到这里多少钱?", "dào zhèlǐ duōshao qián", "เต้า เจ้อหลี่ ตัวเส่า เฉียน"], ["ช่วยกดมิเตอร์ด้วย", "请打表", "qǐng dǎ biǎo", "ฉิ่ง ต่า เปี่ยว"], ["จอดตรงนี้", "请在这里停车", "qǐng zài zhèlǐ tíngchē", "ฉิ่ง ไจ้ เจ้อหลี่ ถิงเชอ"], ["ฉันรออยู่หน้าประตู", "我在门口等你", "wǒ zài ménkǒu děng nǐ", "หว่อ ไจ้ เหมินโข่ว เติ่ง หนี่"], ["ช่วยเปิดท้ายรถ", "请开一下后备箱", "qǐng kāi yíxià hòubèixiāng", "ฉิ่ง ไค อี๋เซี่ย โฮ่วเป้ยเซียง"], ["ช่วยเปิดฮีตเตอร์", "请开暖气", "qǐng kāi nuǎnqì", "ฉิ่ง ไค หน่วนชี่"], ["ไปสนามบินอาคาร 3", "去首都机场3号航站楼", "qù Shǒudū jīchǎng sān hào hángzhànlóu", "ชวี่ โส่วตู จีฉ่าง ซาน เฮ่า หางจ้านโหลว"]]}, {"c": "โรงแรม", "i": "hotel", "items": [["ฉันจองห้องไว้แล้ว", "我有预订", "wǒ yǒu yùdìng", "หว่อ โหย่ว ยวี่ติ้ง"], ["เช็คอินก่อนเวลาได้ไหม", "可以提前入住吗?", "kěyǐ tíqián rùzhù ma", "เข่ออี่ ถีเฉียน รู่จู้ มา"], ["ฝากกระเป๋าได้ไหม", "可以寄存行李吗?", "kěyǐ jìcún xíngli ma", "เข่ออี่ จี้ฉุน สิงหลี่ มา"], ["เช็คเอาท์กี่โมง", "几点退房?", "jǐ diǎn tuìfáng", "จี่ เตี่ยน ทุ่ยฝาง"], ["อาหารเช้ากี่โมง ที่ไหน", "早餐几点?在哪里?", "zǎocān jǐ diǎn? zài nǎlǐ", "เจ่าชาน จี่เตี่ยน ไจ้ หน่าหลี่"], ["รหัส WiFi คืออะไร", "WiFi密码是多少?", "WiFi mìmǎ shì duōshao", "ไวไฟ มี่หม่า ซื่อ ตัวเส่า"], ["ห้องหนาวเกินไป", "房间太冷了", "fángjiān tài lěng le", "ฝางเจียน ไท่ เหลิ่ง เลอ"], ["ช่วยเรียกรถให้หน่อย", "请帮我叫车", "qǐng bāng wǒ jiào chē", "ฉิ่ง ปัง หว่อ เจี้ยว เชอ"]]}, {"c": "ร้านอาหาร", "i": "utensils", "items": [["2 ที่", "两位", "liǎng wèi", "เหลี่ยง เว่ย"], ["ขอเมนูหน่อย", "请给我菜单", "qǐng gěi wǒ càidān", "ฉิ่ง เก๋ย หว่อ ไช่ตัน"], ["มีเมนูภาษาอังกฤษ/มีรูปไหม", "有英文或者图片菜单吗?", "yǒu Yīngwén huòzhě túpiàn càidān ma", "โหย่ว อิงเหวิน ฮั่วเจ่อ ถูเพี่ยน ไช่ตัน มา"], ["แนะนำเมนูอะไร", "有什么推荐?", "yǒu shénme tuījiàn", "โหย่ว เสินเมอ ทุยเจี้ยน"], ["เอาอันนี้", "我要这个", "wǒ yào zhège", "หว่อ เย่า เจ้อเก้อ"], ["ไม่เผ็ด", "不要辣", "bú yào là", "ปู๋ เย่า ล่า"], ["เผ็ดน้อย", "微辣", "wēi là", "เวย ล่า"], ["ไม่ใส่ผักชี", "不要香菜", "bú yào xiāngcài", "ปู๋ เย่า เซียงไช่"], ["ไม่ทานหมู", "我不吃猪肉", "wǒ bù chī zhūròu", "หว่อ ปู้ ชือ จูโร่ว"], ["แพ้อาหารทะเล", "我对海鲜过敏", "wǒ duì hǎixiān guòmǐn", "หว่อ ตุ้ย ไห่เซียน กั้วหมิ่น"], ["ไม่ใส่ผงชูรส", "不要味精", "bú yào wèijīng", "ปู๋ เย่า เว่ยจิง"], ["ขอข้าวสวย 1 ถ้วย", "来一碗米饭", "lái yì wǎn mǐfàn", "ไหล อี้ หว่าน หมี่ฟ่าน"], ["ขอน้ำร้อน", "请给我热水", "qǐng gěi wǒ rè shuǐ", "ฉิ่ง เก๋ย หว่อ เร่อสุ่ย"], ["ต้องรอนานไหม", "要等多久?", "yào děng duōjiǔ", "เย่า เติ่ง ตัวจิ่ว"], ["ห่อกลับบ้าน", "打包", "dǎbāo", "ต่าเปา"], ["เช็คบิลด้วย", "买单", "mǎidān", "ไหม่ตัน"]]}, {"c": "จ่ายเงิน / ซื้อของ", "i": "wallet", "items": [["เท่าไหร่", "多少钱?", "duōshao qián", "ตัวเส่า เฉียน"], ["ลดหน่อยได้ไหม", "便宜一点可以吗?", "piányi yìdiǎn kěyǐ ma", "เพียนอี๋ อี้เตี่ยน เข่ออี่ มา"], ["จ่ายด้วย Alipay ได้ไหม", "可以用支付宝吗?", "kěyǐ yòng Zhīfùbǎo ma", "เข่ออี่ ย่ง จือฟู่เป่า มา"], ["จ่ายด้วย WeChat ได้ไหม", "可以用微信支付吗?", "kěyǐ yòng Wēixìn zhīfù ma", "เข่ออี่ ย่ง เวยซิ่น จือฟู่ มา"], ["รูดบัตรได้ไหม", "可以刷卡吗?", "kěyǐ shuā kǎ ma", "เข่ออี่ ซวา ข่า มา"], ["ฉันสแกนคุณ / คุณสแกนฉัน", "我扫你 / 你扫我", "wǒ sǎo nǐ / nǐ sǎo wǒ", "หว่อ เส่า หนี่ / หนี่ เส่า หว่อ"], ["จ่ายไม่ผ่าน ลองใหม่ได้ไหม", "付款失败了,可以再试一次吗?", "fùkuǎn shībài le, kěyǐ zài shì yí cì ma", "ฟู่ขว่าน ซือไป้ เลอ เข่ออี่ ไจ้ ซื่อ อี๋ ชื่อ มา"], ["แค่ดูๆ", "我只是看看", "wǒ zhǐshì kànkan", "หว่อ จื่อซื่อ ค่านค่าน"]]}, {"c": "เดินทาง", "i": "train-front", "items": [["สถานีรถไฟใต้ดินอยู่ไหน", "地铁站在哪里?", "dìtiězhàn zài nǎlǐ", "ตี้เที่ยจ้าน ไจ้ หน่าหลี่"], ["ต้องเปลี่ยนสายที่ไหน", "在哪里换乘?", "zài nǎlǐ huànchéng", "ไจ้ หน่าหลี่ ฮ่วนเฉิง"], ["ทางออกอยู่ไหน", "出口在哪里?", "chūkǒu zài nǎlǐ", "ชูโข่ว ไจ้ หน่าหลี่"], ["รถขบวนนี้ไปยูนิเวอร์แซลไหม", "这趟车去环球度假区吗?", "zhè tàng chē qù Huánqiú Dùjiàqū ma", "เจ้อ ถั่ง เชอ ชวี่ หวนฉิว ตู้เจี้ยชวี มา"], ["เดินไปนานไหม", "走路要多久?", "zǒulù yào duōjiǔ", "โจ่วลู่ เย่า ตัวจิ่ว"], ["ห้องน้ำอยู่ไหน", "洗手间在哪里?", "xǐshǒujiān zài nǎlǐ", "สี่โส่วเจียน ไจ้ หน่าหลี่"], ["หลงทาง ช่วยด้วย", "我迷路了,请帮帮我", "wǒ mílù le, qǐng bāngbang wǒ", "หว่อ หมีลู่ เลอ ฉิ่ง ปังปัง หว่อ"]]}, {"c": "สถานที่เที่ยว", "i": "landmark", "items": [["ฉันจองออนไลน์แล้ว", "我已经在网上预约了", "wǒ yǐjīng zài wǎngshàng yùyuē le", "หว่อ อี่จิง ไจ้ หว่างซ่าง ยวี่เยวีย เลอ"], ["นี่พาสปอร์ตของฉัน", "这是我的护照", "zhè shì wǒ de hùzhào", "เจ้อ ซื่อ หว่อ เตอ ฮู่เจ้า"], ["ทางเข้าอยู่ไหน", "入口在哪里?", "rùkǒu zài nǎlǐ", "รู่โข่ว ไจ้ หน่าหลี่"], ["มี audio guide ภาษาไทยไหม", "有泰语讲解器吗?", "yǒu Tàiyǔ jiǎngjiěqì ma", "โหย่ว ไท่หวี่ เจี่ยงเจี่ยชี่ มา"], ["ช่วยถ่ายรูปให้หน่อย", "可以帮我拍照吗?", "kěyǐ bāng wǒ pāizhào ma", "เข่ออี่ ปัง หว่อ ไพเจ้า มา"], ["ต้องต่อคิวนานไหม", "要排多久?", "yào pái duōjiǔ", "เย่า ไผ ตัวจิ่ว"], ["Express Pass ใช้ตรงไหน", "优速通在哪里使用?", "yōusùtōng zài nǎlǐ shǐyòng", "โยวซู่ทง ไจ้ หน่าหลี่ สื่อย่ง"]]}, {"c": "กำแพงเมืองจีน", "i": "mountain", "items": [["รถไปมู่เถียนยู่ขึ้นที่ไหน", "去慕田峪的车在哪里坐?", "qù Mùtiányù de chē zài nǎlǐ zuò", "ชวี่ มู่เถียนยวี่ เตอ เชอ ไจ้ หน่าหลี่ จั้ว"], ["รถขากลับออกกี่โมง ขึ้นตรงไหน", "回程车几点出发?在哪里上车?", "huíchéng chē jǐ diǎn chūfā? zài nǎlǐ shàng chē", "หุยเฉิงเชอ จี่เตี่ยน ชูฟา ไจ้ หน่าหลี่ ซ่างเชอ"], ["เอา chairlift ขึ้น สไลเดอร์ลง", "我要索道上,滑道下", "wǒ yào suǒdào shàng, huádào xià", "หว่อ เย่า สั่วเต้า ซ่าง หวาเต้า เซี่ย"], ["สไลเดอร์เปิดไหมวันนี้", "今天滑道开吗?", "jīntiān huádào kāi ma", "จินเทียน หวาเต้า ไค มา"]]}, {"c": "สุขภาพ / ฉุกเฉิน", "i": "siren", "items": [["ช่วยด้วย!", "救命!", "jiùmìng", "จิ้วมิ่ง"], ["ช่วยเรียกรถพยาบาล", "请帮我叫救护车", "qǐng bāng wǒ jiào jiùhùchē", "ฉิ่ง ปัง หว่อ เจี้ยว จิ้วฮู่เชอ"], ["ช่วยแจ้งตำรวจ", "请帮我报警", "qǐng bāng wǒ bàojǐng", "ฉิ่ง ปัง หว่อ เป้าจิ่ง"], ["พาไปโรงพยาบาลหน่อย", "请带我去医院", "qǐng dài wǒ qù yīyuàn", "ฉิ่ง ไต้ หว่อ ชวี่ อีเยวี่ยน"], ["ร้านขายยาอยู่ไหน", "药店在哪里?", "yàodiàn zài nǎlǐ", "เย่าเตี้ยน ไจ้ หน่าหลี่"], ["ฉันไม่สบาย", "我不舒服", "wǒ bù shūfu", "หว่อ ปู้ ซูฟู"], ["เป็นหวัด / มีไข้", "我感冒了 / 我发烧了", "wǒ gǎnmào le / wǒ fāshāo le", "หว่อ ก่านเม่า เลอ / หว่อ ฟาซาว เลอ"], ["ปวดหัว / ปวดท้อง", "我头疼 / 我肚子疼", "wǒ tóuténg / wǒ dùzi téng", "หว่อ โถวเถิง / หว่อ ตู้จึ เถิง"], ["พาสปอร์ตหาย", "我的护照丢了", "wǒ de hùzhào diū le", "หว่อ เตอ ฮู่เจ้า ติว เลอ"], ["มือถือหาย", "我的手机丢了", "wǒ de shǒujī diū le", "หว่อ เตอ โส่วจี ติว เลอ"]]}, {"c": "คำที่จะได้ยินบ่อย", "i": "ear", "items": [["กี่ท่าน", "几位?", "jǐ wèi", "จี่ เว่ย"], ["ทานที่นี่หรือกลับบ้าน", "堂食还是打包?", "tángshí háishì dǎbāo", "ถางสือ ไหสื้อ ต่าเปา"], ["รอสักครู่", "稍等", "shāo děng", "ซาว เติ่ง"], ["ไม่มี", "没有", "méiyǒu", "เหมยโหย่ว"], ["ขายหมดแล้ว", "卖完了", "mài wán le", "ม่าย หวาน เลอ"], ["สแกน QR", "扫码", "sǎomǎ", "เส่าหม่า"], ["เงินสด", "现金", "xiànjīn", "เซี่ยนจิน"], ["ต่อคิว", "排队", "páiduì", "ไผตุ้ย"], ["เชิญทางนี้", "这边请", "zhèbiān qǐng", "เจ้อเปียน ฉิ่ง"], ["รับถุงไหม", "要袋子吗?", "yào dàizi ma", "เย่า ไต้จึ มา"]]}];
+const PHR=PCAT.flatMap(g=>g.items);
+const SPK=!!(window.speechSynthesis||window.claude);const cardH=(th,zh,sub,rd)=>`<div class="cardz" role="button" tabindex="0" data-big="${esc(zh)}" data-big2="${esc(sub)}" data-rd="${esc(rd||'')}" data-th="${esc(th)}"><span class="th">${th}</span><span class="zh">${zh}</span><span class="py ${/[\u4e00-\u9fff]/.test(sub)?'zh':''}">${sub}</span>${rd?`<span class="rd">อ่านว่า ${rd}</span>`:''}<span class="cact">${SPK?`<button class="cpb" data-say="${esc(zh)}" aria-label="ฟังเสียงภาษาจีน"><i data-lucide="volume-2"></i></button>`:''}<button class="cpb" data-cp="${esc(zh)}" aria-label="คัดลอกภาษาจีน"><i data-lucide="copy"></i></button></span></div>`;
+$('addr').innerHTML=ADDR.map(a=>cardH(a[0],a[1],a[2])).join('');
+let pc='all';const SP=!!window.speechSynthesis;
+function rPhr(){const q=($('pq').value||'').trim().toLowerCase();$('pchips').innerHTML=[['all','ทั้งหมด','list']].concat(PCAT.map(g=>[g.c,g.c,g.i])).map(([k,l,i])=>`<button class="chip" aria-pressed="${pc===k}" data-pc="${esc(k)}"><i data-lucide="${i}"></i>${l}</button>`).join('');
+const gs=PCAT.filter(g=>pc==='all'||g.c===pc).map(g=>({...g,items:g.items.filter(p=>!q||p.join(' ').toLowerCase().includes(q))})).filter(g=>g.items.length);
+$('phr').innerHTML=gs.length?gs.map(g=>`<h4 class="pcat">${g.c}</h4>`+g.items.map(p=>cardH(p[0],p[1],p[2],p[3])).join('')).join(''):'<p class="sub">ไม่พบประโยค ลองพิมพ์คำอื่น</p>';ic()}
+$('pq').addEventListener('input',rPhr);$('pchips').addEventListener('click',e=>{const b=e.target.closest('[data-pc]');if(b){pc=b.dataset.pc;rPhr()}});
+let TTS=null;try{window.claude&&window.claude.use&&window.claude.use('tts').then(t=>{TTS=t}).catch(()=>{})}catch(x){}
+const zhVoice=()=>{try{const v=speechSynthesis.getVoices();return v.find(x=>/^zh[-_](CN|Hans)/i.test(x.lang))||v.find(x=>/^(zh|cmn)/i.test(x.lang))||null}catch(x){return null}};
+try{speechSynthesis.getVoices();speechSynthesis.onvoiceschanged=()=>speechSynthesis.getVoices()}catch(x){}
+function webSay(text){if(!window.speechSynthesis){toast('เครื่องนี้เล่นเสียงไม่ได้ ยื่นตัวอักษรให้ดูแทน');return}
+ const v=zhVoice();if(!v&&speechSynthesis.getVoices().length){toast('เครื่องนี้ยังไม่มีเสียงภาษาจีน ดูวิธีเพิ่มเสียงในแท็บเช็กลิสต์');}
+ speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang='zh-CN';if(v)u.voice=v;u.rate=.85;let st=false;u.onstart=()=>{st=true};u.onerror=e=>{if(e.error!=='interrupted'&&e.error!=='canceled')toast('เล่นเสียงไม่ได้ ('+e.error+')')};
+ speechSynthesis.speak(u);setTimeout(()=>{if(!st&&!speechSynthesis.speaking)toast('ไม่มีเสียง? ปิดโหมดเงียบและเพิ่มเสียงมือถือ')},2200)}
+async function say(text){text=text.replace(/\s*\/\s*/g,'，');if(TTS){try{await TTS.speak(text,{language:'zh-CN',rate:.85});return}catch(e){if(e&&e.code==='rate_limited'){toast('กดถี่ไป รอสักครู่');return}}}webSay(text)}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-say]');if(!b)return;e.stopPropagation();say(b.dataset.say)},true);
+rPhr();
+function big(z,z2,t,rd){$('bz').textContent=z;$('bz2').textContent=z2||'';$('bz2').className='zh2'+(/[\u4e00-\u9fff]/.test(z2||'')?' zh':'');$('br').textContent=rd?'อ่านว่า '+rd:'';$('bt').textContent=t||'';$('big').hidden=false;$('bclose').focus()}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-big]');if(b)big(b.dataset.big,b.dataset.big2,b.dataset.th,b.dataset.rd)});
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches&&e.target.matches('.cardz'))e.target.click()});
+$('bclose').addEventListener('click',()=>{$('big').hidden=true});
+$('big').addEventListener('click',e=>{if(e.target.id==='big')$('big').hidden=true});
+addEventListener('keydown',e=>{if(e.key==='Escape')$('big').hidden=true});
+
+/* ---------- food ---------- */
+const FOOD=[
+['ร้านลุงแว่น (ผัดพริกหยวก)','金鱼胡同地铁站 C口 对面','4 คอมเมนต์ + 4 ตอบกลับที่เห็นด้วย · ราคาน่ารัก ให้เยอะ ผัดพริกหยวกมากับข้าวและผักลวกจานใหญ่ราว 28 หยวน 2 คนกินชุดเดียวอิ่ม · อยู่ตรงข้ามสถานี Jinyu Hutong ทางออก C ห่างโรงแรมราว 200 ม. · ไม่มีชื่อจีนของร้าน ใช้ชื่อสถานีหาแทน',['แนะนำจากกลุ่ม FB','หน้าโรงแรม','ศ. 15 / จ. 18']],
+['ซื่อจี้หมินฝู (Peking Chamber)','四季民福烤鸭店(故宫店)','6 คอมเมนต์ · มีคนให้ 10/10 กินสองวันติด อีกคนว่าหนังเป็ดอร่อยที่สุดเมื่อเทียบกับร้านอื่น ราคาไม่แพงถ้าเทียบบรรยากาศและบริการ · คิวยาว รับบัตรคิวก่อน',['แนะนำจากกลุ่ม FB','อยู่ในแผน ศ. 15','เป็ดปักกิ่ง']],
+['เชฟเฟย (หมูผัดพริกหูหนาน)','费大厨辣椒炒肉','8 คอมเมนต์ มากที่สุดในโพสต์ · หมูผัดพริกรสจัด กินกับข้าวอร่อย · เผ็ด มีหมู คิวยาว มีหลายสาขาในห้าง หาสาขาใกล้และคิวน้อยใน Amap ก่อนไป',['แนะนำจากกลุ่ม FB','เผ็ด','หาสาขาใน Amap']],
+['Grandma\'s Home (ห้าง APM)','外婆家(王府井apm店)','4 คอมเมนต์ · อาหารจีนสไตล์บ้านๆ อร่อย ราคาดี อยู่ห้าง APM ถนนหวังฝูจิ่ง ชั้น 5 หรือ 6 เดินจากโรงแรมได้',['แนะนำจากกลุ่ม FB','ใกล้โรงแรม','ราคาดี']],
+['Long Time Ago เนื้อแกะเสียบไม้ย่าง','很久以前羊肉串','4 คอมเมนต์ · ร้านปิ้งย่างเนื้อแกะเสียบไม้ มีหลายสาขา คนในกลุ่มบอกว่ามีที่ห้าง APM หลัง 17:00 คิวยาวมาก ไปบ่าย 3–4 โมงโล่ง',['แนะนำจากกลุ่ม FB','ใกล้โรงแรม','ไปช่วงบ่าย']],
+['New Sukiyaki บุฟเฟ่ต์สุกี้ยากี้ (ห้าง APM)','牛New寿喜烧(王府井apm店)','บุฟเฟ่ต์ที่คนไทยชอบ คนในกลุ่ม FB กินชุด 189 หยวน · ชุด 159–399 หยวน ชุดสูงได้วากิวไม่อั้น อาหารทะเล ซาชิมิ ของหวานเติมได้ทุกชุด · สาขาปักกิ่งแพงกว่าเซี่ยงไฮ้ชุดละ 10 หยวน และคิวยาวมาก กดรับบัตรคิวออนไลน์ก่อน',['แนะนำจากกลุ่ม FB','บุฟเฟ่ต์','อยู่ในแผน อา. 17']],
+['Banu Hotpot (ห้าง APM)','巴奴毛肚火锅(王府井apm店)','1 คอมเมนต์ · หม้อไฟ เนื้อดี ถั่วงอกที่พนักงานแนะนำอร่อยมาก อยู่ห้าง APM ชั้น 5',['แนะนำจากกลุ่ม FB','ใกล้โรงแรม','หม้อไฟ']],
+['ต้าต่ง (เป็ดสายพรีเมียม)','大董烤鸭店','เป็ดไขมันน้อย จัดจานสวย เหมาะเป็นมื้อพิเศษ',['เป็ดปักกิ่ง','ราคาสูง']],
+['เฉวียนจวี้เต๋อ หวังฝูจิ่ง','全聚德(王府井店)','ร้านเป็ดเก่าแก่ชื่อดัง เดินถึงจากโรงแรม',['เป็ดปักกิ่ง','ใกล้โรงแรม']],
+['ตงไหลซุ่น หวังฝูจิ่ง','东来顺(王府井店)','หม้อไฟทองแดงลวกเนื้อแกะ ร้านอาหารฮาลาล ไม่มีหมู',['หม้อไฟทองแดง','ฮาลาล','ใกล้โรงแรม']],
+['หนานเหมินซ่วนโร่ว','南门涮肉','หม้อไฟทองแดงที่คนปักกิ่งชอบ มีหลายสาขา',['หม้อไฟทองแดง','ฮาลาล']],
+['จวี้เป่าหยวน (ถนนหนิวเจีย)','聚宝源(牛街总店)','หม้อไฟเนื้อแกะชื่อดังย่านมุสลิม คิวยาวมาก',['หม้อไฟทองแดง','ฮาลาล','คิวยาว']],
+['ซาลาเปาชิ่งเฟิง','庆丰包子铺','ซาลาเปาไส้ต่างๆ กับโจ๊ก มื้อเช้าราคาถูก',['มื้อเช้า','ราคาถูก']],
+['ของว่างหูกั๋วซื่อ','护国寺小吃','ขนมและของว่างปักกิ่งดั้งเดิม ลองได้หลายอย่าง',['ของว่าง','ราคาถูก']],
+['เหยาจี้เฉ่ากาน','姚记炒肝店','ตับผัดน้ำข้นและซาลาเปาจิ๋ว ใกล้หอกลอง',['อาหารท้องถิ่น','ใกล้หอกลอง']],
+['บะหมี่จ่าเจี้ยง 69 ฟางจวานฉ่าง','方砖厂69号炸酱面','บะหมี่ซอสถั่วเหลืองหมักสูตรปักกิ่ง ใกล้หนานหลัวกู่เซียง',['บะหมี่','ราคาถูก']],
+['จวีชี่','局气','อาหารบ้านปักกิ่งสไตล์ทันสมัย ร้านตกแต่งสวย',['อาหารปักกิ่ง']],
+['เหวินอวี่ พุดดิ้งนม','文宇奶酪店','พุดดิ้งนมสดแบบปักกิ่ง ของหวานหลังเดินหูท่ง',['ของหวาน','หนานหลัวกู่เซียง']],
+['ต้าวเซียงชุน (ขนมของฝาก)','稻香村','ขนมเปี๊ยะและขนมโบราณปักกิ่ง ซื้อเป็นของฝาก',['ของฝาก','ใกล้โรงแรม']]];
+const itemH=(t,zh,p,tags)=>`<div class="item"><h3>${t} <button class="ib" data-tip aria-label="รายละเอียด" aria-expanded="false"><i data-lucide="info"></i></button></h3><p class="tipc" hidden>${p}</p><div class="zh">${zh}</div><div class="tags">${tags.map(x=>`<span>${x}</span>`).join('')}</div><div class="acts end">${acts(zh,t)}</div></div>`;
+$('foodList').innerHTML=FOOD.map(f=>itemH(...f)).join('');
+
+/* ---------- see ---------- */
+const SEE=[
+['หอฟ้าเทียนถาน','天坛公园','หอสวดมนต์ทรงกลมหลังคาสีน้ำเงิน มาเช้าจะเห็นคนท้องถิ่นออกกำลังกาย',['เปิดวันจันทร์','2–3 ชม.']],
+['สวนจิ่งซาน','景山公园','เนินเขาด้านหลังพระราชวังต้องห้าม มองเห็นหลังคาทองทั้งวัง',['1 ชม.','ชมวิว']],
+['สวนเป่ยไห่','北海公园','สวนหลวงริมทะเลสาบ หน้าหนาวทะเลสาบเป็นน้ำแข็ง มีเจดีย์ขาวบนเกาะ',['ฤดูหนาว','2 ชม.']],
+['สือชาไห่ / โฮ่วไห่','什刹海','ทะเลสาบกลางเมือง กลางคืนมีบาร์ริมน้ำ (ลานสเก็ตในแผนย้ายไปที่พระราชวังฤดูร้อนแล้ว)',['ฤดูหนาว','ตอนเย็น']],
+['ตรอกหนานหลัวกู่เซียง','南锣鼓巷','ตรอกหูท่งเก่า ร้านเล็กและของกินเล่น',['หูท่ง','ตอนเย็น']],
+['หอกลองและหอระฆัง','鼓楼和钟楼','หอโบราณใจกลางย่านหูท่ง มีการแสดงตีกลองเป็นรอบ',['หูท่ง','1 ชม.']],
+['วัดลามะยงเหอกง','雍和宫','วัดพุทธทิเบตที่ใหญ่ที่สุดในปักกิ่ง มีพระพุทธรูปไม้จันทน์สูงมาก ควรจองตั๋วออนไลน์',['เปิดวันจันทร์','1.5 ชม.']],
+['พระราชวังฤดูร้อน อี๋เหอหยวน','颐和园','อุทยานหลวงริมทะเลสาบคุนหมิง หน้าหนาวเดินบนทะเลสาบน้ำแข็งได้บางส่วน อยู่ไกลเมือง',['ครึ่งวัน','ฤดูหนาว']],
+['ถนนเฉียนเหมินและต้าจ้าล่าน','前门大街 · 大栅栏','ถนนคนเดินย่านการค้าเก่า ร้านดั้งเดิมอายุร้อยปี',['ช้อปปิ้ง','ตอนเย็น']],
+['พิพิธภัณฑ์แห่งชาติจีน ⚑','中国国家博物馆','ริมจัตุรัสเทียนอันเหมิน เข้าฟรีแต่ต้องจองที่ en.chnmuseum.cn ล่วงหน้า 7 วัน เวลา 16:00 ไทย ยกเลิกได้ถึงบ่าย 3 วันที่ไป ห้ามพลาดมงกุฎหงส์และชุดหยกร้อยด้ายทอง (โซน Ancient China ชั้น B1) ปิดวันจันทร์',['ฟรี','ต้องจอง','ปิดวันจันทร์']],
+['ถนนคนเดินซานหลี่ถุน ไท่กู๋หลี่','三里屯太古里','ย่านช้อปปิ้งและไลฟ์สไตล์ทันสมัย ไฟสวยตอนค่ำ อยู่ในแผนเย็นวันเสาร์',['อยู่ในแผน ส. 16','ตอนเย็น']],
+['ย่านศิลปะ 798','798艺术区','โรงงานเก่าที่กลายเป็นแกลเลอรีและคาเฟ่ หลายแกลเลอรีปิดวันจันทร์',['ศิลปะ','คาเฟ่']]];
+$('seeList').innerHTML=SEE.map(f=>itemH(...f)).join('');
+
+/* ---------- money ---------- */
+const rate=$('rate'),cny=$('cny'),thb=$('thb');
+rate.value=S.get('rate',4.70);
+const f2=n=>Math.round(n*100)/100;
+const fromC=()=>{thb.value=f2((+cny.value||0)*(+rate.value||0))};
+const fromT=()=>{cny.value=f2((+thb.value||0)/((+rate.value)||1))};
+cny.addEventListener('input',fromC);thb.addEventListener('input',fromT);
+rate.addEventListener('input',()=>{S.set('rate',+rate.value||4.7);fromC();rExp()});
+fromC();
+$('quick').innerHTML=[10,20,50,100,200,500,1000].map(v=>`<button data-v="${v}">¥${v}</button>`).join('');
+$('quick').addEventListener('click',e=>{const b=e.target.closest('button');if(b){cny.value=b.dataset.v;fromC()}});
+let EX=S.get('exp',[]);
+const fmt=n=>n.toLocaleString('th-TH',{maximumFractionDigits:0});
+function rExp(){const r=+rate.value||4.7,tot=EX.reduce((a,x)=>a+x.a,0);
+const today=new Date().toDateString(),td=EX.filter(x=>new Date(x.t).toDateString()===today).reduce((a,x)=>a+x.a,0);
+$('tot').innerHTML=`<div><b>¥${fmt(tot)}</b><span>รวมทั้งทริป</span></div><div><b>฿${fmt(tot*r)}</b><span>เป็นเงินบาท</span></div><div><b>¥${fmt(td)}</b><span>วันนี้</span></div>`;
+const cats={};EX.forEach(x=>cats[x.c]=(cats[x.c]||0)+x.a);const mx=Math.max(1,...Object.values(cats));
+$('bars').innerHTML=Object.entries(cats).sort((a,b)=>b[1]-a[1]).map(([c,v])=>`<div><span>${esc(c)}</span><i style="width:${v/mx*100}%"></i><span>¥${fmt(v)}</span></div>`).join('');
+$('exl').innerHTML=EX.length?EX.slice().reverse().map(x=>`<li><span>${esc(x.n||x.c)}<br><small>${esc(x.c)} · ${new Date(x.t).toLocaleString('th-TH',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})}</small></span><b>¥${fmt(x.a)}</b><button class="x" data-del="${x.t}" aria-label="ลบรายการ">×</button></li>`).join(''):'<li><span class="sub">ยังไม่มีรายการ เพิ่มรายการแรกได้ด้านบน</span></li>'}
+$('expf').addEventListener('submit',e=>{e.preventDefault();const a=+$('ea').value;if(!a)return;EX.push({a,n:$('en').value.trim(),c:$('ec').value,t:Date.now()});S.set('exp',EX);$('ea').value='';$('en').value='';rExp();$('ea').focus()});
+$('exl').addEventListener('click',e=>{const b=e.target.closest('[data-del]');if(b){EX=EX.filter(x=>x.t!=b.dataset.del);S.set('exp',EX);rExp()}});
+rExp();
+
+/* ---------- checklist ---------- */
+const CHK=[
+{g:'ทำเลยตอนนี้ (ก่อนสิ้น ธ.ค.)',items:[
+{id:'pp',t:'พาสปอร์ตอายุเหลือเกิน 6 เดือน',n:'คนไทยเข้าจีนท่องเที่ยวไม่ต้องขอวีซ่า อยู่ได้ไม่เกิน 30 วันต่อครั้ง'},
+{id:'ins',t:'ทำประกันเดินทาง',n:'ควรคุ้มครองค่ารักษาพยาบาลและไฟลท์ดีเลย์'},
+{id:'alipay',t:'ตั้งค่า Alipay สำหรับจ่ายเงินและเรียกรถ',n:'ร้านส่วนใหญ่ในจีนรับแต่ QR',s:[
+'ดาวน์โหลดแอพ Alipay (ไอคอนสีฟ้า ไม่ใช่ Alipay+) สมัครด้วยเบอร์มือถือไทย',
+'ไปที่ Bank Cards เพิ่มบัตรเครดิต/เดบิต Visa หรือ Mastercard',
+'ยืนยันตัวตนด้วยพาสปอร์ต (Account → Identity verification) ช่วยให้จ่ายได้วงเงินสูงขึ้น',
+'ลองค้นหา Didi ใน Alipay จะเรียกรถได้โดยไม่ต้องลงแอพแยก',
+'ในแอพมีเมนู Transport ใช้สแกน QR ขึ้นรถไฟใต้ดินปักกิ่งได้']},
+{id:'wechat',t:'สมัคร WeChat',n:'ต้องใช้จองจัตุรัสเทียนอันเหมิน',s:[
+'ดาวน์โหลด WeChat สมัครด้วยเบอร์ไทย บางบัญชีใหม่ต้องให้เพื่อนที่ใช้ WeChat อยู่แล้วช่วยสแกนยืนยัน',
+'ผูกบัตรเครดิตใน Me → Services → Wallet (ไม่บังคับ แต่ใช้จ่ายเงินสำรองได้)',
+'ลองค้นหา 天安门广场预约参观 ในช่องค้นหาให้เจอมินิโปรแกรมไว้ก่อน']},
+{id:'usj',t:'ซื้อตั๋วยูนิเวอร์แซล + Express Pass วันอาทิตย์ 17 ม.ค.',n:'วันอาทิตย์คนเยอะ Express Pass อาจขายหมด',s:[
+'ซื้อผ่านแอพหรือเว็บทางการ Universal Beijing Resort หรือผ่าน Trip.com / Klook',
+'เลือกวันที่ 17 ม.ค. ตั๋วจะผูกกับชื่อและเลขพาสปอร์ต',
+'Express Pass ซื้อแยกจากตั๋วเข้า เลือกแบบที่รวมเครื่องเล่นที่อยากเล่น',
+'ดาวน์โหลดแอพ Universal Beijing Resort ไว้ดูเวลาเปิดและเวลารอคิว']},
+{id:'voice',t:'เปิดเสียงอ่านภาษาจีนในมือถือ',n:'ใช้กับปุ่มลำโพงในการ์ดประโยค',s:['iPhone: ตั้งค่า → การช่วยการเข้าถึง → เนื้อหาที่พูด → เสียง → เลือก จีน (จีนแผ่นดินใหญ่) แล้วดาวน์โหลดเสียง','Android: ตั้งค่า → ระบบ → ภาษา → เอาต์พุตการอ่านออกเสียง → Google → ติดตั้งข้อมูลเสียง → จีน (中文)','ลองกดปุ่มลำโพงในแท็บการ์ดจีน ถ้าไม่มีเสียงให้ปิดโหมดเงียบ (สวิตช์ข้าง iPhone) และเพิ่มเสียง']},
+{id:'esim',t:'ซื้อ eSIM หรือแพ็กโรมมิ่ง',n:'eSIM/โรมมิ่งของไทยใช้ Google, LINE, IG ได้ ส่วนซิมจีนจะใช้ไม่ได้'},
+{id:'apps',t:'ติดตั้งแอพที่ต้องมี (ปุ่มดาวน์โหลดอยู่ด้านบน) และแอพแปลภาษา',n:'Google Maps ใช้ในจีนได้ไม่ดี · MetroMan ดูเส้นทางรถไฟใต้ดินแบบออฟไลน์ได้ · Dianping ใช้กดรับบัตรคิวร้านอาหารล่วงหน้า เช่น New Sukiyaki และเป็ดปักกิ่ง'},
+{id:'dpmacc',t:'สมัครบัญชีเว็บจองพระราชวังต้องห้าม',n:'ทำไว้ก่อนวันจอง จะได้ไม่เสียเวลาตอนแย่งตั๋ว',s:[
+'เข้า bookingticket.dpm.org.cn กด Sign in',
+'ใส่อีเมล กด Get a verification code แล้วกรอกรหัสจากอีเมล (ไม่มีปุ่ม Sign up ระบบสร้างบัญชีให้เลย)',
+'เพิ่มข้อมูลผู้เข้าชมไว้ล่วงหน้า: ชื่อและเลขพาสปอร์ตให้ตรงเล่ม']}]},
+{g:'ศุกร์ 8 ม.ค. (ล่วงหน้า 7 วัน) วันจองสำคัญ',items:[
+{id:'tam',t:'11:00 ไทย จองจัตุรัสเทียนอันเหมิน ของวันที่ 15',n:'เข้าฟรีแต่ต้องจองด้วยชื่อจริง เปิดจองล่วงหน้า 7 วัน ราวเที่ยงเวลาปักกิ่ง',s:[
+'เปิด WeChat ค้นหา 天安门广场预约参观 แล้วเข้ามินิโปรแกรม',
+'กด 个人预约 (จองส่วนบุคคล)',
+'เลือกวันที่ 15 ม.ค. และช่วงเวลาเช้า',
+'เพิ่มผู้เข้าชม: ประเภทเอกสาร 护照 (พาสปอร์ต) ชื่อตามเล่ม เลขพาสปอร์ต สัญชาติ และเบอร์มือถือ',
+'กดยืนยัน วันจริงยื่นพาสปอร์ตเล่มเดิมที่จุดตรวจ']},
+{id:'fcb',t:'19:00 ไทย จองตั๋วพระราชวังต้องห้าม ของวันที่ 15',n:'เปิด 20:00 เวลาจีน หมดเร็วมาก เข้าเว็บรอก่อน 10–15 นาที · ไม่มีขายหน้างาน',g:'fc'},
+{id:'smp',t:'จองตั๋วพระราชวังฤดูร้อน (อี๋เหอหยวน) ของวันที่ 15',n:'ตั๋วเข้า ¥20 หรือตั๋วรวม ¥50 (รวมหอพระพุทธเจ้า) แนะนำตั๋วรวม',s:['เปิด WeChat ค้นหา 颐和园 แล้วเข้ามินิโปรแกรมทางการ','เลือกวันที่ 15 ม.ค. และตั๋วรวม (联票) ใช้พาสปอร์ต','ถ้าจองไม่ได้ ซื้อที่หน้าประตูได้ หรือจองผ่าน Trip.com']},
+{id:'nm',t:'(ไม่บังคับ) 16:00 ไทย จองพิพิธภัณฑ์แห่งชาติจีน',n:'ถ้าอยากแวะวันที่ 15 · ฟรี จองที่ en.chnmuseum.cn ยกเลิกได้ถึงบ่าย 3 วันที่ไป'}]},
+{g:'ก่อนบิน (13–14 ม.ค.)',items:[
+{id:'bank',t:'แจ้งเปิดใช้บัตรต่างประเทศกับธนาคาร และแลกเงินสดหยวนแบงก์ย่อย',n:'รถบัสไปกำแพงเมืองจีนเตรียมไว้ราว ¥260'},
+{id:'mty',t:'มู่เถียนยู่: ไม่ต้องจองล่วงหน้า',n:'นั่งรถบัสจากเฉียนเหมินแล้วซื้อแพ็กเกจบนรถ ดูคู่มือในแผนวันที่ 16'},
+{id:'cl',t:'ฮีทเทค ดาวน์แจ็กเก็ต ถุงมือ หมวก ผ้าพันคอ ถุงเท้าหนา',n:'กลางคืนติดลบราว −10°C'},
+{id:'shoe',t:'รองเท้ากันลื่นสำหรับกำแพงเมืองจีน'},
+{id:'skin',t:'แผ่นแปะร้อน ลิปบาล์ม ครีมทาผิว',n:'อากาศแห้งมาก'},
+{id:'plug',t:'ปลั๊กแปลงแบบ universal และพาวเวอร์แบงก์ (ใส่กระเป๋าถือ)',n:'ปลั๊กจีน 220V มีทั้งขาแบนและขาเฉียง'},
+{id:'tgci',t:'เช็คอินออนไลน์ TG674',n:'บิน พฤ. 14 ม.ค. 23:40 ถึงสุวรรณภูมิก่อน 21:00'}]}];
+const AS=id=>'https://apps.apple.com/app/id'+id, ASQ=q=>'https://apps.apple.com/search?term='+encodeURIComponent(q);
+const APPS=[
+['Alipay','支付宝','wallet','จ่ายเงินแทบทุกที่ เรียก Didi สแกนขึ้นรถไฟใต้ดิน มีภาษาอังกฤษ',1,AS(333206289),'Alipay'],
+['WeChat','微信','message-circle','แชท จ่ายเงิน และใช้มินิโปรแกรมจองจัตุรัสเทียนอันเหมิน',1,AS(414478124),'WeChat'],
+['Amap','高德地图','map','แผนที่ที่คนจีนใช้มากที่สุด ข้อมูลร้านและสถานีแม่นกว่า Google · บน iPhone ชื่อ AMap Global',1,AS(461703208),'Amap'],
+['Dianping','大众点评','star','รีวิวร้าน และกดรับบัตรคิวล่วงหน้า (New Sukiyaki, ร้านเป็ด)',1,AS(351091731),'Dianping'],
+['Universal Beijing Resort','北京环球度假区','ferris-wheel','ตั๋ว เวลาเปิดปิด และเวลารอคิวเครื่องเล่นวันที่ 17',1,ASQ('Universal Beijing Resort'),'Universal Beijing Resort'],
+['Meituan','美团','utensils','รีวิว คูปองส่วนลดร้าน และกดคิวอีกช่องทาง',0,AS(423084029),'Meituan'],
+['Xiaohongshu (rednote)','小红书','book-open','หาร้านและจุดถ่ายรูปแบบที่คนจีนรีวิวจริง ลองค้น 王府井美食',0,AS(741292507),'rednote xiaohongshu'],
+['Trip.com','携程','plane','จองตั๋วสถานที่ ทัวร์ และดูการจองโรงแรม',0,AS(681752345),'Trip.com'],
+['Apple Translate (iPhone)','翻译','languages','โหมดสนทนา: แปลเสียงจีน⇄ไทยแบบเรียลไทม์ ดาวน์โหลดภาษาไว้ใช้ offline ได้',1,AS(1514844618),'Apple Translate'],
+['Google Translate','谷歌翻译','mic','โหมดสนทนาและถ่ายรูปเมนูแปล (ต้องมีเน็ต ใช้ได้กับ eSIM/โรมมิ่งไทย)',0,ASQ('Google Translate'),'Google Translate'],
+['MetroMan','地铁通','train-front','แผนที่รถไฟใต้ดินปักกิ่ง ใช้แบบออฟไลน์ได้',0,ASQ('MetroMan Beijing'),'MetroMan']];
+const SCH={'Alipay':'alipay://','WeChat':'weixin://','Amap':'iosamap://','Dianping':'dianping://','Meituan':'imeituan://','Xiaohongshu (rednote)':'xhsdiscover://','Google Translate':'googletranslate://'};
+$('apps').innerHTML=APPS.map(a=>`<div class="app"><span class="ai"><i data-lucide="${a[2]}"></i></span><h4>${a[0]}<small class="zh">${a[1]}</small><span class="lv ${a[4]?'':'opt'}">${a[4]?'ต้องมี':'แนะนำ'}</span></h4><p>${a[3]}</p><div class="row">${SCH[a[0]]?`<a class="ibtn sm op" href="${a[5]}" data-open="${SCH[a[0]]}" target="_blank" rel="noopener" aria-label="เปิดแอพ" title="เปิดแอพ"><i data-lucide="external-link"></i></a><a class="ibtn sm" href="${a[5]}" target="_blank" rel="noopener" aria-label="App Store" title="App Store"><i data-lucide="apple"></i></a>`:`<a class="ibtn sm" href="${a[5]}" target="_blank" rel="noopener" aria-label="App Store" title="App Store"><i data-lucide="apple"></i></a>`}</div></div>`).join('');
+$('apps').addEventListener('click',e=>{const b=e.target.closest('[data-open]');if(!b)return;e.preventDefault();const st=b.href;let left=false;const off=()=>{if(document.hidden)left=true};document.addEventListener('visibilitychange',off);window.addEventListener('blur',off,{once:true});
+try{window.location.href=b.dataset.open}catch(_){}
+setTimeout(()=>{document.removeEventListener('visibilitychange',off);if(!left&&!document.hidden){const w=window.open(st,'_blank','noopener');if(!w)location.href=st}},1400)});
+const ck=S.get('chk2',{});const ALL=CHK.flatMap(g=>g.items);
+function rChk(){ALL.forEach(c=>{if(c.s||c.g)SH['chk-'+c.id]={t:c.t,steps:c.s,g:c.g}});
+$('chk').innerHTML=CHK.map(G=>`<li class="cg"><h3>${G.g}</h3></li>`+G.items.map(c=>`<li class="${ck[c.id]?'done':''}"><label><input type="checkbox" data-i="${c.id}" ${ck[c.id]?'checked':''}><span>${c.t}${c.n?`<small>${c.n}</small>`:''}</span></label>${c.s||c.g?`<button class="subbtn how" data-sheet="chk-${c.id}"><i data-lucide="${c.g?'images':'list-ordered'}"></i>${c.g?'วิธีจองทีละขั้น พร้อมภาพ':'วิธีทำ '+c.s.length+' ขั้นตอน'}<i data-lucide="chevron-right"></i></button>`:''}</li>`).join('')).join('');
+ic();
+const n=ALL.filter(c=>ck[c.id]).length;$('pbar').style.width=n/ALL.length*100+'%';$('ptxt').textContent=`เตรียมแล้ว ${n} จาก ${ALL.length} รายการ`}
+$('chk').addEventListener('change',e=>{const i=e.target.dataset.i;if(!i)return;e.target.checked?ck[i]=1:delete ck[i];S.set('chk2',ck);e.target.closest('li').classList.toggle('done',e.target.checked);const n=ALL.filter(c=>ck[c.id]).length;$('pbar').style.width=n/ALL.length*100+'%';$('ptxt').textContent=`เตรียมแล้ว ${n} จาก ${ALL.length} รายการ`});
+
+rChk();
+
+
+/* ---------- live weather (Open-Meteo) ---------- */
+const WX_URL='https://api.open-meteo.com/v1/forecast?latitude=39.9042&longitude=116.4074&current=temperature_2m,apparent_temperature,weather_code,wind_speed_10m,relative_humidity_2m,is_day&daily=weather_code,temperature_2m_max,temperature_2m_min,sunrise,sunset&timezone=Asia%2FShanghai&forecast_days=16';
+const WC=c=>c===0?['ฟ้าแจ่มใส','sun']:c<=2?['มีเมฆบางส่วน','cloud-sun']:c===3?['เมฆมาก','cloud']:c<=48?['หมอก','cloud-fog']:c<=57?['ฝนปรอย','cloud-drizzle']:c<=67?['ฝนตก','cloud-rain']:c<=77?['หิมะตก','snowflake']:c<=82?['ฝนซู่','cloud-rain-wind']:c<=86?['หิมะตกหนัก','cloud-snow']:['พายุฝนฟ้าคะนอง','cloud-lightning'];
+const TRIP=['2027-01-15','2027-01-16','2027-01-17','2027-01-18'];
+const dn=d=>new Date(d+'T12:00:00+08:00').toLocaleDateString('th-TH',{weekday:'short',day:'numeric',timeZone:'Asia/Shanghai'});
+function wxRender(w,ts){if(!w||!w.current)return;const c=w.current,[t,ico]=WC(c.weather_code);
+$('wxL').textContent='ปักกิ่งตอนนี้';$('wxT').textContent=Math.round(c.temperature_2m)+'°';$('wxS').textContent='รู้สึกเหมือน '+Math.round(c.apparent_temperature)+'°C';
+$('wxD').textContent=t+' · ลม '+Math.round(c.wind_speed_10m)+' กม./ชม. · ความชื้น '+c.relative_humidity_2m+'%';
+const d=w.daily;$('wxX').innerHTML=`<i data-lucide="sunrise"></i>${(d.sunrise[0]||'').slice(11)} <i data-lucide="sunset"></i>${(d.sunset[0]||'').slice(11)} · วันนี้ ${Math.round(d.temperature_2m_max[0])}° / ${Math.round(d.temperature_2m_min[0])}°`;
+const hasTrip=d.time.some(x=>TRIP.includes(x));
+$('wxDays').innerHTML=d.time.map((x,i)=>{const [tt,ii]=WC(d.weather_code[i]);return `<div class="${TRIP.includes(x)?'trip':''}" title="${tt}"><small>${dn(x)}</small><i data-lucide="${ii}"></i><b>${Math.round(d.temperature_2m_max[i])}°</b><small>${Math.round(d.temperature_2m_min[i])}°</small></div>`}).join('');
+const age=Math.round((Date.now()-ts)/6e4);
+$('wxU').textContent=(age<2?'อัปเดตเมื่อสักครู่':'อัปเดตเมื่อ '+(age<60?age+' นาที':Math.round(age/60)+' ชม.')+'ก่อน (ออฟไลน์ใช้ข้อมูลล่าสุด)')+' · ข้อมูลจาก Open-Meteo'+(hasTrip?' · กรอบสีแดง = วันทริป 15–18 ม.ค.':' · พยากรณ์วันทริปจะขึ้นเมื่อเหลือไม่เกิน 16 วัน');ic()}
+const wxC=S.get('wx',null);if(wxC)wxRender(wxC.d,wxC.t);
+if(navigator.onLine!==false)fetch(WX_URL).then(r=>r.json()).then(d=>{S.set('wx',{d,t:Date.now()});wxRender(d,Date.now())}).catch(()=>{if(!wxC)$('wxL').textContent='ออฟไลน์ · แสดงค่าเฉลี่ยเดือนมกราคม'});
+else if(!wxC)$('wxL').textContent='ออฟไลน์ · แสดงค่าเฉลี่ยเดือนมกราคม';
+
+document.querySelectorAll('section h2').forEach(h=>{const p=h.nextElementSibling;if(!p||!p.classList.contains('sub'))return;const b=document.createElement('button');b.className='ib';b.setAttribute('data-tip','');b.setAttribute('aria-label','คำอธิบาย');b.setAttribute('aria-expanded','false');b.innerHTML='<i data-lucide="info"></i>';h.appendChild(document.createTextNode(' '));h.appendChild(b);p.classList.add('tipc');p.hidden=true});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-tip]');if(!b)return;e.stopPropagation();let t=b.parentElement.classList.contains('dn')?b.nextElementSibling:(b.closest('h2,h3')||b).nextElementSibling;if(!t||!t.classList.contains('tipc'))return;t.hidden=!t.hidden;b.setAttribute('aria-expanded',String(!t.hidden));b.classList.toggle('on',!t.hidden)},true);
+
+/* real map (Leaflet + Amap tiles, GCJ-02) */
+const gcj=(lat,lng)=>{const a=6378245,ee=.00669342162296594323,PI=Math.PI;const tl=(x,y)=>{let r=-100+2*x+3*y+.2*y*y+.1*x*y+.2*Math.sqrt(Math.abs(x));r+=(20*Math.sin(6*x*PI)+20*Math.sin(2*x*PI))*2/3;r+=(20*Math.sin(y*PI)+40*Math.sin(y/3*PI))*2/3;r+=(160*Math.sin(y/12*PI)+320*Math.sin(y*PI/30))*2/3;return r};const tg=(x,y)=>{let r=300+x+2*y+.1*x*x+.1*x*y+.1*Math.sqrt(Math.abs(x));r+=(20*Math.sin(6*x*PI)+20*Math.sin(2*x*PI))*2/3;r+=(20*Math.sin(x*PI)+40*Math.sin(x/3*PI))*2/3;r+=(150*Math.sin(x/12*PI)+300*Math.sin(x/30*PI))*2/3;return r};
+let dl=tl(lng-105,lat-35),dg=tg(lng-105,lat-35);const rl=lat/180*PI;let m=Math.sin(rl);m=1-ee*m*m;const sm=Math.sqrt(m);dl=dl*180/((a*(1-ee))/(m*sm)*PI);dg=dg*180/(a/sm*Math.cos(rl)*PI);return[lat+dl,lng+dg]};
+let LM=null,LL=null;
+function openReal(){const P=ROUTES[day];if(!P||!window.L){toast('แผนที่จริงโหลดไม่ได้ (ต้องมีเน็ตครั้งแรก)');return}$('mapv').hidden=false;
+if(!LM){LM=L.map('lmap',{zoomControl:true,attributionControl:true});L.tileLayer('https://webrd0{s}.is.autonavi.com/appmaptile?lang=zh_cn&size=1&scale=1&style=8&x={x}&y={y}&z={z}',{subdomains:'1234',maxZoom:18,attribution:'© AutoNavi (Amap)'}).addTo(LM)}
+if(LL)LL.remove();LL=L.layerGroup().addTo(LM);const ll=P.map(p=>gcj(p[2],p[3]));
+L.polyline(ll,{color:'#ffffff',weight:8,opacity:.9}).addTo(LL);L.polyline(ll,{color:'#9E2A2B',weight:4,dashArray:null}).addTo(LL);
+const seen={};P.forEach((p,i)=>{const k=ll[i].map(v=>v.toFixed(3)).join();seen[k]=(seen[k]||[]).concat(i+1)});
+Object.entries(seen).forEach(([k,ns])=>{const i=ns[0]-1,p=P[i],c=i===0?'#2f7a52':p[4]?'#C59B27':'#9E2A2B';L.marker(ll[i],{icon:L.divIcon({className:'',html:`<div class="lpin" style="background:${c}">${ns.join(',')}</div>`,iconSize:[30,30],iconAnchor:[15,15]})}).bindPopup(`<b>${ns.map(n=>esc(P[n-1][0])).join(' / ')}</b><br>${esc(p[1])}`).addTo(LL)});
+LM.invalidateSize();LM.fitBounds(L.latLngBounds(ll).pad(.15));$('mapN').textContent=(DAYS.find(d=>d.k===day)||{}).l+' ม.ค. · '+P.length+' จุด · แผนที่ที่เคยเปิดดูจะใช้ออฟไลน์ได้'}
+document.addEventListener('click',e=>{if(e.target.closest('#rmReal'))openReal();if(e.target.closest('#mapX'))$('mapv').hidden=true});
+
+/* place photos from Wikipedia (cached by service worker for offline) */
+const WK=t=>'https://en.wikipedia.org/api/rest_v1/page/summary/'+encodeURIComponent(t);
+const bigImg=u=>u?u.replace(/\/(\d+)px-/,'/800px-'):'';
+async function wkGet(t){const c=S.get('wk-'+t,null);if(c)return c;const r=await fetch(WK(t));if(!r.ok)throw 0;const d=await r.json();const o={img:bigImg(d.thumbnail&&d.thumbnail.source),title:d.title,ex:d.extract||'',url:d.content_urls&&d.content_urls.mobile&&d.content_urls.mobile.page||''};S.set('wk-'+t,o);return o}
+async function openPh(t,th){$('ph').hidden=false;$('phT').textContent=th;$('phE').textContent='';$('phC').textContent='';$('phI').removeAttribute('src');$('phI').hidden=true;$('phL').hidden=false;$('phL').textContent='กำลังโหลดรูป…';ic();
+try{const o=await wkGet(t);$('phE').textContent=o.ex.length>260?o.ex.slice(0,260)+'…':o.ex;$('phC').innerHTML='';const a=document.createElement('a');a.href=o.url;a.target='_blank';a.rel='noopener';a.textContent='รูปและข้อมูลจาก Wikipedia: '+o.title;$('phC').appendChild(a);
+if(o.img){$('phI').onload=()=>{$('phL').hidden=true;$('phI').hidden=false};$('phI').onerror=()=>{$('phL').textContent='โหลดรูปไม่ได้ (ต้องมีเน็ต หรือกดดาวน์โหลดรูปไว้ก่อน)'};$('phI').src=o.img;$('phI').alt=th}else $('phL').textContent='ไม่มีรูปสำหรับที่นี่'}
+catch(e){$('phL').textContent='โหลดรูปไม่ได้ ต้องมีเน็ตครั้งแรก หรือกด “ดาวน์โหลดรูปไว้ดูออฟไลน์” ในแท็บเช็กลิสต์'}}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-ph]');if(b){e.stopPropagation();openPh(b.dataset.ph,b.dataset.th)}if(e.target.closest('#phX')||e.target.id==='ph')$('ph').hidden=true},true);
+async function prefetchPh(){const ts=[...new Set(PHOTO.map(p=>p[1]))];let ok=0;$('phPre').disabled=true;for(const t of ts){try{const o=await wkGet(t);if(o.img)await fetch(o.img,{mode:'no-cors'});ok++}catch(e){}$('phPre').textContent=`กำลังดาวน์โหลด ${ok}/${ts.length}…`}$('phPre').textContent=`ดาวน์โหลดรูปแล้ว ${ok}/${ts.length} · ใช้ออฟไลน์ได้`;$('phPre').disabled=false}
+
+
+/* ---------- v5: segments, home shortcuts, next card ---------- */
+document.querySelectorAll('.seg').forEach(sg=>{const key='seg-'+sg.closest('section').id;const bs=[...sg.querySelectorAll('button')];
+const set=p=>{if(!bs.some(b=>b.dataset.p===p))p=bs[0].dataset.p;bs.forEach(b=>{const on=b.dataset.p===p;b.setAttribute('aria-selected',on);$(b.dataset.p).hidden=!on});S.set(key,p);ic()};
+sg.addEventListener('click',e=>{const b=e.target.closest('button');if(b){set(b.dataset.p);scrollApp({top:0})}});sg._set=set;set(S.get(key,bs[0].dataset.p))});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(!b)return;showTab(b.dataset.go);if(b.dataset.pane){const sg=$(b.dataset.pane).parentElement.querySelector('.seg');sg&&sg._set(b.dataset.pane)}scrollApp({top:0})});
+document.addEventListener('click',e=>{if(e.target.closest('[data-sos]')){showTab('sos');scrollApp({top:0})}});
+function rNx(){const n=new Date(),box=$('nx');if(!box)return;
+if(n<dep){const c=ALL.find(x=>!ck[x.id]);box.innerHTML=c?`<div class="nxc"><span class="lb">สิ่งที่ต้องเตรียมถัดไป</span><h3>${c.t}</h3><button class="btn alt mini" data-go="prep" data-pane="pChk"><i data-lucide="list-checks"></i>เปิดเช็กลิสต์</button></div>`:`<div class="nxc"><span class="lb">เตรียมตัว</span><h3>เตรียมครบทุกข้อแล้ว พร้อมบิน</h3></div>`}
+else if(n<ret){const cn=new Date(n.toLocaleString('en-US',{timeZone:'Asia/Shanghai'}));const k='d'+cn.getDate();const D=DAYS.find(d=>d.k===k);const hm=p2(cn.getHours())+':'+p2(cn.getMinutes());
+const it=D&&D.items.find(x=>x[0]>=hm)||null;box.innerHTML=it?`<div class="nxc"><span class="lb">${D.l} ม.ค. · ${it[0]}</span><h3>${it[1]}</h3>${it[2]?`<span class="zh">${it[2]}</span><div class="acts">${acts(it[2],it[1])}</div>`:''}<button class="btn alt mini" data-go="plan"><i data-lucide="map"></i>ดูแผนทั้งวัน</button></div>`:`<div class="nxc"><span class="lb">วันนี้</span><h3>จบแผนของวันนี้แล้ว พักผ่อนให้เต็มที่</h3></div>`}
+else box.innerHTML=`<div class="nxc"><h3>จบทริปแล้ว ยินดีต้อนรับกลับบ้าน</h3></div>`;ic()}
+rNx();setInterval(rNx,60000);$('chk').addEventListener('change',rNx);
+showTab(SEC[tab]?tab:'home');
+}
+</script>
+<script src="vendor/lucide.min.js"></script>
+<script src="vendor/leaflet.js"></script>
+<script src="vendor/qrcode.js"></script>
+<script>try{const q=qrcode(0,"M");q.addData(location.href.split("#")[0]);q.make();document.getElementById("qr").innerHTML=q.createSvgTag({cellSize:4,margin:0,scalable:true})}catch(e){}</script>
+<script>try{lucide.createIcons()}catch(e){}</script>
+<script>if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));</script>
+</body>
+</html>
