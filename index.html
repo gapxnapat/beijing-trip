@@ -10,7 +10,7 @@
 <link rel="icon" href="icons/icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
 <meta name="apple-mobile-web-app-title" content="ปักกิ่ง">
 <title>ปักกิ่ง 14–18 ม.ค. 2570</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -104,6 +104,11 @@ body[data-tab=home] #topbar{position:fixed;left:0;right:0;background:transparent
 body[data-tab=home] #topbar.solid{background:#9E2A2B!important;box-shadow:0 2px 10px #0002!important}
 body[data-tab=home] #topbar.solid b,body[data-tab=home] #topbar.solid span{visibility:visible}
 @media (min-width:720px) and (min-height:640px){body[data-tab=home] #topbar{position:absolute;top:0}}
+</style>
+<style id="v8">
+nav{padding-bottom:max(4px,calc(env(safe-area-inset-bottom,0px) - 18px))!important}
+nav button{min-height:54px!important;padding-top:6px!important}
+@media (display-mode:standalone){html,body{background:var(--bg)}}
 </style>
 </head>
 <body>
