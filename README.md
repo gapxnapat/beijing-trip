@@ -2,7 +2,7 @@
 
 ## วิธีเอาขึ้น GitHub Pages
 1. เข้า github.com → ปุ่ม **New repository** → ตั้งชื่อ เช่น `beijing-trip` → เลือก **Public** → Create
-2. ในหน้า repo กด **Add file → Upload files** → ลากไฟล์และโฟลเดอร์ทั้งหมดในโฟลเดอร์นี้ (index.html, sw.js, manifest.webmanifest, reminders.ics, trip.ics, reminders.ics, trip.ics, reminders.ics, trip.ics, reminders.ics, trip.ics, โฟลเดอร์ img, icons, vendor) → **Commit changes**
+2. ในหน้า repo กด **Add file → Upload files** → ลากไฟล์และโฟลเดอร์ทั้งหมดในโฟลเดอร์นี้ (index.html, sw.js, manifest.webmanifest, reminders.ics, trip.ics, reminders.ics, trip.ics, reminders.ics, trip.ics, reminders.ics, trip.ics, reminders.ics, trip.ics, reminders.ics, trip.ics, reminders.ics, trip.ics, reminders.ics, trip.ics, reminders.ics, trip.ics, โฟลเดอร์ img, icons, vendor) → **Commit changes**
 3. ไปที่ **Settings → Pages** → Source: **Deploy from a branch** → Branch: **main** / **(root)** → Save
 4. รอ 1–2 นาที จะได้ลิงก์ `https://<ชื่อผู้ใช้>.github.io/beijing-trip/`
 
