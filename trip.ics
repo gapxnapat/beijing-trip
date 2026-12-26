@@ -72,6 +72,21 @@ TRIGGER:-PT15M
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
+UID:arr@bj27
+DTSTAMP:20261222T000000Z
+DTSTART:20270112T130000Z
+DTEND:20270112T133000Z
+SUMMARY:กรอกใบ ตม. จีนออนไลน์
+DESCRIPTION:https://s.nia.gov.cn/ArrivalCardFillingPhone/ ฟรี ก
+ รอกทั้งสองคน เตรียมพาสปอ
+ ร์ต
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:กรอกใบ ตม. จีนออนไลน์
+TRIGGER:-PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
 UID:ci@bj27
 DTSTAMP:20261222T000000Z
 DTSTART:20270113T164000Z
@@ -247,7 +262,11 @@ DESCRIPTION:มีทริคทางลัดไปโซน Harry Pot
  เข้าสวนสนุกตอนเปิด 北京环球影
  城\n12:00 อาหารกลางวันในสวน\n13:00 Ku
  ng Fu Panda\, Jurassic World\, Minions\n17:30 ออกจากสว
- นสนุก กดคิว New Sukiyaki ออนไลน์
+ นสนุก กดคิว New Sukiyaki ออนไลน์\n17:4
+ 5 ขากลับ: ขึ้นรถไฟใต้ดินสา
+ ย 1 环球度假区地铁站\n18:35 ลงสถานีหวัง
+ ฝูจิ่ง 王府井地铁站\nถ้าอยากอยู่
+ จนสวนปิด
 LOCATION:北京环球度假区
 END:VEVENT
 BEGIN:VEVENT
